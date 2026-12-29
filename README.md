@@ -16,7 +16,7 @@ sing-box 广告拦截规则集：自动同步上游规则、合并去重、编�
 
 ```
 📈 合并规则集（去重后）:
-   adblock_adguard  603,390 条  （全部上游源合并去重）
+   adblock_adguard  603,392 条  （全部上游源合并去重）
 
 📦 各规则源（规则数）:
    217heidai-adblockdns         241,897 条
@@ -25,7 +25,7 @@ sing-box 广告拦截规则集：自动同步上游规则、合并去重、编�
    qq5460168-dns                16,158 条
    GOODBYEADS-allow             93 条
    adguard_rules-Whitelist      702 条
-   easylist                     52,862 条
+   easylist                     52,864 条
    adtidy-224_optimized         4,711 条
    cjx-annoyance                116 条
    fanboy-annoyance             276 条

@@ -504846,10 +504846,10 @@ $object,script,subdocument,third-party,websocket,xmlhttprequest,domain=00ksw.com
 /^(\S+\.)?hg[0-9]{4,5}\.com?$/
 /^(\S+\.)?5551[0-9]{3}\.com?$/
 ||*serror*.wo.com.cn^$dnstype=A|CNAME
-! Checksum: FBOF7MysDT4M6vFrtMW5/w
-! Version: 202612291032
+! Checksum: JNhbT7cDqp7ep5f1UHzwwA
+! Version: 202612291042
 ! Title: Adblock Warning Removal List
-! Last modified: 29 Dec 2026 10:32 UTC
+! Last modified: 29 Dec 2026 10:42 UTC
 ! Homepage: https://github.com/easylist/antiadblockfilters
 ! Licence: https://easylist.to/pages/licence.html
 ! *** antiadblockfilters:antiadblockfilters/antiadblock_arabic.txt ***
@@ -505706,7 +505706,7 @@ cnbeta.com##div[style^="display:block !important;"]
 ||zdnet.com.cn/js/pv.js
 ||zdw.w8.com.cn/p.ht?
 !----------------------------------The End------------------------------------!
-! Checksum: 0+DTSy/fO4VgUJtRy9yt9Q
+! Checksum: /fd7HiHtenCBJvHoF3u/SQ
 ! Title: EasyList
 ! Expires: 1 hours (update frequency)
 ! Homepage: https://easylist.to/
@@ -506019,9 +506019,11 @@ browsershots.org#@#.advert_area
 ||hkaxobyaktrph.site^
 ||hthhcxlxlsigi.online^
 ||ixodeslentisk.com^
+||myxymnsqfgrql.online^
 ||oftlydirdsoftas.cfd^
 ||rbpudasmhccdy.site^
 ||recrankupshove.com^
+||vsavbewkleaie.space^
 ||wpthgxa.click^
 ||0i0i0i0.com^$document
 ||1asb.com^$document
@@ -511092,10 +511094,10 @@ boyfriendtv.com,ashemaletube.com,pornoxo.com##body {background-image:none;}
 ! xhamster
 ! *** easylist:easylist_adult/adult_allowlist_popup.txt ***
 [Adblock Plus 1.1]
-! Version: 202612291034
+! Version: 202612291045
 ! Title: EasyPrivacy
-! Last modified: 29 Dec 2026 10:34 UTC
-! Commit: 27d6279886f2e6f69200c8f37f04a15bbde47adf
+! Last modified: 29 Dec 2026 10:45 UTC
+! Commit: 43b2459f395f6d7d242fab055aa0e08700cb76f4
 ! *** easylist:template_header.txt ***
 ! GitHub issues: https://github.com/easylist/easylist/issues
 ! GitHub pull requests: https://github.com/easylist/easylist/pulls
@@ -516484,7 +516486,10 @@ ekitan.com##+js(set, initHomesTracking, noopFunc)
 ! ---------- Ukrainian ----------
 ! ---------- Vietnamese ----------
 ! ---------- Anti-Adblock ----------
+! Version: 202612291034
 ! Title: Fanboy's Annoyance List
+! Last modified: 29 Dec 2026 10:34 UTC
+! Commit: 27d6279886f2e6f69200c8f37f04a15bbde47adf
 ! --------------------------General blocking rules-----------------------------!
 ! *** easylist:fanboy-addon/fanboy_annoyance_general_block.txt ***
 ! fanboy_annoyance_general_block.txt
