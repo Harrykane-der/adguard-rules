@@ -2,7 +2,7 @@ name: Sync and Compile Ad Rules
 
 on:
   schedule:
-    - cron: '0 2 * * *' # Daily at UTC 02:00 (Beijing 10:00)
+    - cron: '0 */6 * * *' # Every 6 hours (UTC 00:00, 06:00, 12:00, 18:00 / Beijing 08:00, 14:00, 20:00, 02:00)
   workflow_dispatch:
   push:
     branches: [main]
@@ -146,38 +146,54 @@ jobs:
             exit 1
           fi
 
+      - name: Normalize output artifact names
+        run: |
+          set -euo pipefail
+          out_dir="work/out/merged/adguard"
+          for ext in srs json txt; do
+            src="${out_dir}/adguard.${ext}"
+            dst="${out_dir}/adblock_adguard.${ext}"
+            if [ -f "$src" ]; then
+              mv -f "$src" "$dst"
+            fi
+          done
+          ls -la "$out_dir"
+
       - name: Verify products non-empty
         run: |
           set -euo pipefail
-          merged="work/out/merged/adguard/adguard.json"
-          if [ ! -s "$merged" ]; then
-            echo "::error::合并产物为空（可能上游规则退化），拒绝提交"
-            exit 1
-          fi
+          out_dir="work/out/merged/adguard"
+          for ext in srs json txt; do
+            target="${out_dir}/adblock_adguard.${ext}"
+            if [ ! -s "$target" ]; then
+              echo "::error::缺少或为空的产物: $target"
+              exit 1
+            fi
+          done
           count=$(find work/out/merged -mindepth 1 -maxdepth 1 -type d | wc -l)
           if [ "$count" -ne 1 ]; then
-            echo "::error::只应发布一个合并产物，实际: $count"
+            echo "::error::只应发布一个合并产物目录，实际: $count"
             exit 1
           fi
-          echo "adguard.json: $(stat -c %s "$merged") bytes"
           echo "merged files:"
-          ls -la work/out/merged/*/
+          ls -la "$out_dir"
 
       - name: Refresh README stats (with upstream-regression guard)
         run: python3 scripts/update-readme-stats.py --readme README.md --out work/out --max-drop-pct 20
 
       - name: Summary
         run: |
-          echo "## 📋 Rule-set Summary" >> $GITHUB_STEP_SUMMARY
-          echo "" >> $GITHUB_STEP_SUMMARY
-          echo "| Rule-set | Size |" >> $GITHUB_STEP_SUMMARY
-          echo "|------|------|" >> $GITHUB_STEP_SUMMARY
-          for f in work/out/merged/*/*.srs; do
+          echo "## 📋 Rule-set Summary" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "| Rule-set | Size |" >> "$GITHUB_STEP_SUMMARY"
+          echo "|------|------|" >> "$GITHUB_STEP_SUMMARY"
+          for f in work/out/merged/*/adblock_adguard.{srs,json,txt}; do
+            [ -e "$f" ] || continue
             name=${f#work/out/}
             size=$(du -h "$f" | cut -f1)
-            echo "| \`${name}\` | ${size} |" >> $GITHUB_STEP_SUMMARY
+            echo "| \`${name}\` | ${size} |" >> "$GITHUB_STEP_SUMMARY"
           done
-          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "" >> "$GITHUB_STEP_SUMMARY"
           echo "🕐 Updated: $(TZ=Asia/Shanghai date +'%Y-%m-%d %H:%M UTC+8')" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Commit and Push
