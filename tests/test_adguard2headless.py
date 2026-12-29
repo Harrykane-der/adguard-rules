@@ -564,13 +564,15 @@ class TestFullTree(unittest.TestCase):
                 hosts_sources=[("h.hosts", "0.0.0.0 host.example.com\n")])
             files = sorted(p.relative_to(out).as_posix() for p in out.rglob("*") if p.is_file())
             self.assertEqual(files, [
-                "merged/adguard/adguard.json",
-                "merged/adguard/adguard.txt",
+                "merged/adguard/adblock_adguard.json",
+                "merged/adguard/adblock_adguard.txt",
                 "sources/adguard/a-rules.txt",
                 "sources/hosts/h.hosts",
             ])
-            data = json.loads((out / "merged" / "adguard" / "adguard.json")
-                              .read_text(encoding="utf-8"))
+            raw_json = (out / "merged" / "adguard" / "adblock_adguard.json").read_text(
+                encoding="utf-8")
+            self.assertIn("\n  ", raw_json)
+            data = json.loads(raw_json)
             self.assertEqual(data["version"], 3)
             self.assertTrue(data["rules"])
 
