@@ -23,5 +23,175 @@
     "name": "GOODBYEADS-allow",
     "url": "https://raw.githubusercontent.com/8680/GOODBYEADS/master/data/rules/allow.txt",
     "type": "adguard"
+  },
+  {
+    "name": "adguard_rules-Whitelist",
+    "url": "https://github.com/Harrykane-der/adguard_rules/raw/refs/heads/adlist-maker/scripts/origin-files/Whitelist.txt",
+    "type": "adguard"
+  },
+  {
+    "name": "easylist",
+    "url": "https://easylist-downloads.adblockplus.org/easylist.txt",
+    "type": "adguard"
+  },
+  {
+    "name": "adtidy-224_optimized",
+    "url": "https://filters.adtidy.org/windows/filters/224_optimized.txt",
+    "type": "adguard"
+  },
+  {
+    "name": "cjx-annoyance",
+    "url": "https://raw.githubusercontent.com/cjx82630/cjxlist/master/cjx-annoyance.txt",
+    "type": "adguard"
+  },
+  {
+    "name": "fanboy-annoyance",
+    "url": "https://easylist.to/easylist/fanboy-annoyance.txt",
+    "type": "adguard"
+  },
+  {
+    "name": "easyprivacy",
+    "url": "https://easylist.to/easylist/easyprivacy.txt",
+    "type": "adguard"
+  },
+  {
+    "name": "ADgk",
+    "url": "https://raw.githubusercontent.com/banbendalao/ADgk/master/ADgk.txt",
+    "type": "adguard"
+  },
+  {
+    "name": "AWAvenue-Ads-Rule",
+    "url": "https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/AWAvenue-Ads-Rule.txt",
+    "type": "adguard"
+  },
+  {
+    "name": "oisd-basic",
+    "url": "https://abp.oisd.nl/basic/",
+    "type": "adguard"
+  },
+  {
+    "name": "oisd-big",
+    "url": "https://big.oisd.nl/",
+    "type": "adguard"
+  },
+  {
+    "name": "anti-ad-adguard-master",
+    "url": "https://github.com/privacy-protection-tools/anti-AD/raw/refs/heads/master/anti-ad-adguard.txt",
+    "type": "adguard"
+  },
+  {
+    "name": "anti-ad-easylist",
+    "url": "https://anti-ad.net/easylist.txt",
+    "type": "adguard"
+  },
+  {
+    "name": "AdGuardSDNSFilter",
+    "url": "https://adguardteam.github.io/AdGuardSDNSFilter/Filters/filter.txt",
+    "type": "adguard"
+  },
+  {
+    "name": "xinggsf-rule",
+    "url": "https://raw.githubusercontent.com/xinggsf/Adblock-Plus-Rule/master/rule.txt",
+    "type": "adguard"
+  },
+  {
+    "name": "xinggsf-mv",
+    "url": "https://raw.githubusercontent.com/xinggsf/Adblock-Plus-Rule/master/mv.txt",
+    "type": "adguard"
+  },
+  {
+    "name": "antiadblockfilters",
+    "url": "https://easylist-downloads.adblockplus.org/antiadblockfilters.txt",
+    "type": "adguard"
+  },
+  {
+    "name": "Cats-Team-dns",
+    "url": "https://raw.githubusercontent.com/Cats-Team/AdRules/main/dns.txt",
+    "type": "adguard"
+  },
+  {
+    "name": "zsakvo-zhihu",
+    "url": "https://raw.githubusercontent.com/zsakvo/AdGuard-Custom-Rule/master/rule/zhihu.txt",
+    "type": "adguard"
+  },
+  {
+    "name": "koolproxy-daily",
+    "url": "https://github.com/ilxp/koolproxy/raw/main/rules/daily.txt",
+    "type": "adguard"
+  },
+  {
+    "name": "ublock-badware",
+    "url": "https://ublockorigin.pages.dev/filters/badware.txt",
+    "type": "adguard"
+  },
+  {
+    "name": "ublock-privacy",
+    "url": "https://gitcdn.link/cdn/uBlockOrigin/uAssetsCDN/main/filters/privacy.txt",
+    "type": "adguard"
+  },
+  {
+    "name": "ublock-quick-fixes",
+    "url": "https://ublockorigin.github.io/uAssets/filters/quick-fixes.txt",
+    "type": "adguard"
+  },
+  {
+    "name": "ublock-resource-abuse",
+    "url": "https://cdn.statically.io/gh/uBlockOrigin/uAssetsCDN/main/filters/resource-abuse.txt",
+    "type": "adguard"
+  },
+  {
+    "name": "ublock-unbreak",
+    "url": "https://gitcdn.link/cdn/uBlockOrigin/uAssetsCDN/main/filters/unbreak.txt",
+    "type": "adguard"
+  },
+  {
+    "name": "fqnovel-fxxk_ads",
+    "url": "https://raw.githubusercontent.com/changzhaoCZ/fqnovel-adrules/refs/heads/main/fqnovel-fxxk_ads",
+    "type": "adguard"
+  },
+  {
+    "name": "fq2",
+    "url": "https://raw.githubusercontent.com/changzhaoCZ/fqnovel-adrules/refs/heads/main/fq2.txt",
+    "type": "adguard"
+  },
+  {
+    "name": "qimao-ads",
+    "url": "https://raw.githubusercontent.com/changzhaoCZ/fqnovel-adrules/refs/heads/main/qimao-ads",
+    "type": "adguard"
+  },
+  {
+    "name": "217heidai-adblockfilters",
+    "url": "https://raw.githubusercontent.com/217heidai/adblockfilters/main/rules/adblockfilters.txt",
+    "type": "adguard"
+  },
+  {
+    "name": "hagezi-native-vivo",
+    "url": "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/native.vivo.txt",
+    "type": "adguard"
+  },
+  {
+    "name": "hagezi-doh",
+    "url": "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/doh.txt",
+    "type": "adguard"
+  },
+  {
+    "name": "hagezi-doh-ips",
+    "url": "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/doh-ips.txt",
+    "type": "adguard"
+  },
+  {
+    "name": "hagezi-doh-vpn-proxy-bypass",
+    "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/doh-vpn-proxy-bypass.txt",
+    "type": "adguard"
+  },
+  {
+    "name": "1Hosts-Lite",
+    "url": "https://github.com/badmojr/1Hosts/raw/refs/heads/master/Lite/adblock.txt",
+    "type": "adguard"
+  },
+  {
+    "name": "hagezi-pro-plus",
+    "url": "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/pro.plus.txt",
+    "type": "adguard"
   }
 ]
