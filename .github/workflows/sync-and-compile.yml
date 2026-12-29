@@ -1,3 +1,4 @@
+
 name: Sync and Compile Ad Rules
 
 on:
@@ -24,27 +25,41 @@ jobs:
       contents: write
 
     steps:
+      # ==========================================
+      # 1. Checkout repository
+      # ==========================================
       - name: Checkout Repository
         uses: actions/checkout@v5
 
+      # ==========================================
+      # 2. Run unit tests
+      # ==========================================
       - name: Run unit tests
         run: python3 -m unittest discover -s tests -v
 
+      # ==========================================
+      # 3. Resolve sing-box latest version
+      # ==========================================
       - name: Resolve sing-box latest version
         id: singbox
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          # 用 gh api（token 5000 次/小时）而非匿名 REST（60 次/小时，共享 runner IP 易被限流）
+
           tag=$(gh api repos/SagerNet/sing-box/releases/latest --jq .tag_name)
+
           if [[ ! "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+ ]]; then
             echo "::error::Unexpected sing-box release tag: $tag"
             exit 1
           fi
+
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
           echo "version=${tag#v}" >> "$GITHUB_OUTPUT"
 
+      # ==========================================
+      # 4. Cache sing-box binary
+      # ==========================================
       - name: Cache sing-box binary (keyed by version)
         id: cache-singbox
         uses: actions/cache@v5
@@ -52,142 +67,232 @@ jobs:
           path: ~/.local/bin/sing-box
           key: singbox-${{ runner.os }}-${{ runner.arch }}-${{ steps.singbox.outputs.version }}
 
+      # ==========================================
+      # 5. Install sing-box
+      # ==========================================
       - name: Install sing-box (latest)
         if: steps.cache-singbox.outputs.cache-hit != 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
+
           tag="${{ steps.singbox.outputs.tag }}"
           version="${{ steps.singbox.outputs.version }}"
+
           case "${{ runner.arch }}" in
             X64)  arch="amd64" ;;
             ARM64) arch="arm64" ;;
-            *)    echo "::error::Unsupported runner arch: ${{ runner.arch }}"; exit 1 ;;
+            *)
+              echo "::error::Unsupported runner arch: ${{ runner.arch }}"
+              exit 1
+              ;;
           esac
+
           asset="sing-box-${version}-linux-${arch}.tar.gz"
           url="https://github.com/SagerNet/sing-box/releases/download/${tag}/${asset}"
+
           echo "Installing sing-box ${version} (${arch})..."
+
           curl -fSL --retry 3 --retry-all-errors "$url" -o sing-box.tar.gz
 
-          # SHA-256 校验：sing-box 新版本移除了 *.tar.gz.sha256sum 旁文件
-          # （v1.14 起 404，是 2026-08 之后每日 scheduled run 失败的原因）。
-          # 改为读取 GitHub Release 资产自带的 digest 字段，并保留旁文件作为兜底。
+          # SHA-256 verification
           expected=""
+
           digest=$(gh api "repos/SagerNet/sing-box/releases/tags/${tag}" \
-                     --jq ".assets[] | select(.name == \"${asset}\") | .digest // empty" || true)
+            --jq ".assets[] | select(.name == \"${asset}\") | .digest // empty" || true)
+
           if [[ -n "$digest" ]]; then
             expected="${digest#sha256:}"
             echo "checksum source: release asset digest"
-          elif curl -fsSL --retry 2 --retry-all-errors "${url}.sha256sum" \
-                 -o sing-box.tar.gz.sha256sum 2>/dev/null; then
-            expected=$(grep -oE '[0-9a-fA-F]{64}' sing-box.tar.gz.sha256sum | head -1 | tr 'A-F' 'a-f')
+
+          elif curl -fsSL --retry 2 --retry-all-errors \
+            "${url}.sha256sum" -o sing-box.tar.gz.sha256sum 2>/dev/null; then
+
+            expected=$(grep -oE '[0-9a-fA-F]{64}' \
+              sing-box.tar.gz.sha256sum | head -1 | tr 'A-F' 'a-f')
+
             echo "checksum source: .sha256sum sidecar"
           fi
+
           actual=$(sha256sum sing-box.tar.gz | awk '{print $1}')
+
           echo "sha256 expected: ${expected:-<unavailable>}"
           echo "sha256 actual:   ${actual}"
+
           if [[ -z "$expected" ]]; then
-            echo "::warning::上游未提供 sha256（无 digest 也无旁文件），跳过校验"
+            echo "::warning::上游未提供 sha256，跳过校验"
+
           elif [[ "$expected" != "$actual" ]]; then
             echo "::error::sing-box 二进制 checksum 校验失败"
             exit 1
           fi
 
           tar -xzf sing-box.tar.gz
+
           mkdir -p "$HOME/.local/bin"
+
           mv sing-box-*/sing-box "$HOME/.local/bin/"
+
           rm -rf sing-box.tar.gz sing-box-* sing-box.tar.gz.sha256sum
 
+      # ==========================================
+      # 6. Verify sing-box version
+      # ==========================================
       - name: Verify sing-box version matches latest
         run: |
+          set -euo pipefail
+
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
           version=$("$HOME/.local/bin/sing-box" version | head -1)
+
           echo "installed: $version"
           echo "expected:  ${{ steps.singbox.outputs.version }}"
+
           if ! "$HOME/.local/bin/sing-box" version | grep -q "${{ steps.singbox.outputs.version }}"; then
             echo "::error::sing-box 版本与 latest 不符"
             exit 1
           fi
 
+      # ==========================================
+      # 7. Download rule sources
+      # ==========================================
       - name: Download rule sources (sources.json, with WAF pollution detection)
-        run: python3 scripts/download-sources.py --sources sources.json --out work/sources
+        run: |
+          set -euo pipefail
 
-      - name: Convert & merge rules (adguard2headless)
+          python3 scripts/download-sources.py \
+            --sources sources.json \
+            --out work/sources
+
+      # ==========================================
+      # 8. Merge AdGuard TXT and convert directly to SRS
+      # ==========================================
+      - name: Convert AdGuard rules directly to SRS
         run: |
           set -euo pipefail
           shopt -s nullglob
-          args=()
-          for f in work/sources/adguard/*.txt; do args+=(--adguard "$f"); done
-          for f in work/sources/hosts/*.hosts; do args+=(--hosts "$f"); done
-          python3 scripts/adguard2headless.py "${args[@]}" -o work/out
 
-      - name: Normalize output artifact names
-        run: |
-          set -euo pipefail
-          out_dir="work/out/merged/adguard"
-          for ext in srs json txt; do
-            src="${out_dir}/adguard.${ext}"
-            dst="${out_dir}/adblock_adguard.${ext}"
-            if [ -f "$src" ]; then
-              mv -f "$src" "$dst"
-            fi
-          done
-          ls -la "$out_dir"
+          input_dir="work/sources/adguard"
+          output_dir="work/out/merged/adguard"
 
-      - name: Convert adblock_adguard.txt directly to .srs
-        run: |
-          set -euo pipefail
-          out_dir="work/out/merged/adguard"
-          src_txt="${out_dir}/adblock_adguard.txt"
-          dst_srs="${out_dir}/adblock_adguard.srs"
+          mkdir -p "$output_dir"
 
-          if [ ! -s "$src_txt" ]; then
-            echo "::error::缺少或为空的源文件: $src_txt"
+          files=("$input_dir"/*.txt)
+
+          if [ ${#files[@]} -eq 0 ]; then
+            echo "::error::没有找到 AdGuard TXT 规则文件"
             exit 1
           fi
 
-          echo "⚙️  Converting $src_txt -> $dst_srs"
-          sing-box rule-set convert --type adguard --output "$dst_srs" "$src_txt"
-          echo "  ✅ ${dst_srs} ($(du -h "$dst_srs" | cut -f1))"
+          echo "📥 Found ${#files[@]} AdGuard rule sources"
 
+          # Merge all AdGuard TXT sources
+          merged_txt="$output_dir/adblock_adguard.txt"
+
+          cat "${files[@]}" > "$merged_txt"
+
+          if [ ! -s "$merged_txt" ]; then
+            echo "::error::合并后的 AdGuard TXT 文件为空"
+            exit 1
+          fi
+
+          echo "📦 Merged TXT: $(du -h "$merged_txt" | cut -f1)"
+
+          # Directly convert AdGuard TXT to sing-box SRS
+          output_srs="$output_dir/adblock_adguard.srs"
+
+          echo "⚙️ Converting AdGuard TXT directly to SRS..."
+
+          sing-box rule-set convert \
+            --type adguard \
+            --output "$output_srs" \
+            "$merged_txt"
+
+          if [ ! -s "$output_srs" ]; then
+            echo "::error::SRS 转换失败或输出文件为空"
+            exit 1
+          fi
+
+          echo "✅ Direct conversion completed"
+          echo "📦 SRS: $(du -h "$output_srs" | cut -f1)"
+
+          echo ""
+          echo "📊 Conversion results:"
+          echo "  Input sources: ${#files[@]}"
+          echo "  TXT size: $(du -h "$merged_txt" | cut -f1)"
+          echo "  SRS size: $(du -h "$output_srs" | cut -f1)"
+
+      # ==========================================
+      # 9. Verify output artifacts
+      # ==========================================
       - name: Verify products non-empty
         run: |
           set -euo pipefail
+
           out_dir="work/out/merged/adguard"
-          for ext in srs json txt; do
+
+          for ext in srs txt; do
             target="${out_dir}/adblock_adguard.${ext}"
+
             if [ ! -s "$target" ]; then
               echo "::error::缺少或为空的产物: $target"
               exit 1
             fi
           done
-          count=$(find work/out/merged -mindepth 1 -maxdepth 1 -type d | wc -l)
+
+          count=$(find work/out/merged \
+            -mindepth 1 -maxdepth 1 -type d | wc -l)
+
           if [ "$count" -ne 1 ]; then
             echo "::error::只应发布一个合并产物目录，实际: $count"
             exit 1
           fi
+
           echo "merged files:"
-          ls -la "$out_dir"
+          ls -lh "$out_dir"
 
+      # ==========================================
+      # 10. Refresh README statistics
+      # ==========================================
       - name: Refresh README stats (with upstream-regression guard)
-        run: python3 scripts/update-readme-stats.py --readme README.md --out work/out --max-drop-pct 20
+        run: |
+          python3 scripts/update-readme-stats.py \
+            --readme README.md \
+            --out work/out \
+            --max-drop-pct 20
 
+      # ==========================================
+      # 11. Summary
+      # ==========================================
       - name: Summary
         run: |
+          set -euo pipefail
+
           echo "## 📋 Rule-set Summary" >> "$GITHUB_STEP_SUMMARY"
           echo "" >> "$GITHUB_STEP_SUMMARY"
+
           echo "| Rule-set | Size |" >> "$GITHUB_STEP_SUMMARY"
           echo "|------|------|" >> "$GITHUB_STEP_SUMMARY"
-          for f in work/out/merged/*/adblock_adguard.{srs,json,txt}; do
+
+          for f in work/out/merged/adguard/adblock_adguard.{srs,txt}; do
             [ -e "$f" ] || continue
+
             name=${f#work/out/}
             size=$(du -h "$f" | cut -f1)
+
             echo "| \`${name}\` | ${size} |" >> "$GITHUB_STEP_SUMMARY"
           done
-          echo "" >> "$GITHUB_STEP_SUMMARY"
-          echo "🕐 Updated: $(TZ=Asia/Shanghai date +'%Y-%m-%d %H:%M UTC+8')" >> "$GITHUB_STEP_SUMMARY"
 
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+
+          echo "🕐 Updated: $(TZ=Asia/Shanghai date +'%Y-%m-%d %H:%M UTC+8')" \
+            >> "$GITHUB_STEP_SUMMARY"
+
+      # ==========================================
+      # 12. Push SRS to target repository
+      # ==========================================
       - name: Push artifacts to target repository (rule_set branch)
         env:
           TARGET_TOKEN: ${{ secrets.PERSON_TOKEN }}
@@ -196,29 +301,37 @@ jobs:
           TARGET_BRANCH: rule_set
         run: |
           set -euo pipefail
+
           if [ -z "${TARGET_TOKEN:-}" ]; then
             echo "::error::Missing PERSON_TOKEN secret"
             exit 1
           fi
 
           src_srs="${GITHUB_WORKSPACE}/work/out/merged/adguard/adblock_adguard.srs"
+
           if [ ! -s "$src_srs" ]; then
             echo "::error::Missing or empty artifact: $src_srs"
             exit 1
           fi
 
           remote_url="https://x-access-token:${TARGET_TOKEN}@github.com/${TARGET_OWNER}/${TARGET_REPO}.git"
+
           stage_dir="$(mktemp -d)"
+
           trap 'rm -rf "$stage_dir"' EXIT
 
           git config --global --add safe.directory "$stage_dir"
 
-          # 拉取目标仓库的 rule_set 分支并保留原有文件；若尚不存在则创建分支
-          if git clone --depth 1 --branch "${TARGET_BRANCH}" "$remote_url" "$stage_dir" 2>/dev/null; then
+          # Clone target branch or initialize if it doesn't exist
+          if git clone --depth 1 --branch "${TARGET_BRANCH}" \
+            "$remote_url" "$stage_dir" 2>/dev/null; then
+
             cd "$stage_dir"
+
           else
             git init -b "${TARGET_BRANCH}" "$stage_dir"
             cd "$stage_dir"
+
             git remote add origin "$remote_url"
           fi
 
@@ -226,6 +339,7 @@ jobs:
 
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git config user.name "github-actions[bot]"
+
           git add adblock_adguard.srs
 
           if git diff --cached --quiet; then
@@ -234,6 +348,7 @@ jobs:
           fi
 
           commit_msg="chore(rule_set): update adblock_adguard.srs - $(TZ=Asia/Shanghai date +'%Y-%m-%d %H:%M UTC+8')"
+
           git commit -m "$commit_msg"
 
           for attempt in 1 2 3; do
@@ -241,30 +356,42 @@ jobs:
               echo "Pushed adblock_adguard.srs to ${TARGET_OWNER}/${TARGET_REPO}@${TARGET_BRANCH}"
               break
             fi
+
             if [ "$attempt" -eq 3 ]; then
               echo "::error::Failed to push after 3 attempts"
               exit 1
             fi
+
             echo "Push rejected, rebasing/resetting to latest ${TARGET_BRANCH} (attempt $attempt)..."
+
             git fetch origin "${TARGET_BRANCH}"
+
             git reset --soft "origin/${TARGET_BRANCH}"
+
             git commit --amend -m "$commit_msg" || true
           done
 
+      # ==========================================
+      # 13. Commit and Push
+      # ==========================================
       - name: Commit and Push
         run: |
           set -euo pipefail
+
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
 
-          # 提交合并产物（.srs / .txt / .json）；上游原件副本已由 .gitignore 排除。
+          # Commit generated artifacts
           git add work/out/ README.md sources.json scripts/ tests/ .github/
 
           if git diff --quiet && git diff --staged --quiet; then
             echo "No changes to commit."
+
           else
             git commit -m "chore: update ad rules - $(date +'%Y-%m-%d')"
-            # 定时与 push 触发可能重叠：push 前先 rebase 远端，避免 non-fast-forward
+
+            # Avoid non-fast-forward when scheduled and push runs overlap
             git pull --rebase origin main
+
             git push
           fi
