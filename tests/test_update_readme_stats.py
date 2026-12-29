@@ -20,11 +20,12 @@ README_TEMPLATE = """# test
 
 ## 📊 项目统计
 
-每 6 小时自动同步并重新编译。
+每日更新（北京时间 10:00 自动同步并重新编译）。
 
-
+```
 📈 合并规则集（去重后）:
-adblock_adguard  999 条  （全部上游源合并去重）
+   adguard  999 条  （全部上游源合并去重）
+```
 
 ## 📥 规则订阅
 
@@ -40,7 +41,7 @@ def make_product(out: Path, rel: str, rules: list):
 
 def make_fixture(td: str) -> tuple[Path, Path]:
     out = Path(td) / "out"
-    # 唯一合并产物：adblock_adguard（a + b + c，logical 递归）
+    # 唯一合并产物：adguard（a + b + c，logical 递归）
     make_product(out, "merged/adguard/adblock_adguard.json",
                  [{"domain": ["a.example.com", "b.example.com"]},
                   {"type": "logical", "mode": "and",
@@ -67,7 +68,7 @@ class TestStats(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             readme, out = make_fixture(td)
             new_text = urs.update_readme(readme, out)
-            self.assertIn("adblock_adguard  3 条", new_text)  # a + b + c（logical 递归）
+            self.assertIn("adguard  3 条", new_text)      # a + b + c（logical 递归）
             self.assertNotIn("单源规则集", new_text)
             self.assertNotIn("217heidai", new_text)
             self.assertIn("规则订阅", new_text)               # 正文不受影响
@@ -115,9 +116,6 @@ class TestStats(unittest.TestCase):
 
     def test_parse_merged_count(self):
         self.assertEqual(
-            urs.parse_merged_count("adblock_adguard  257,793 条  （全部上游源合并去重）"),
-            257793)
-        self.assertEqual(
             urs.parse_merged_count("adguard  257,793 条  （全部上游源合并去重）"),
             257793)
         self.assertIsNone(urs.parse_merged_count("no numbers here"))
@@ -132,20 +130,18 @@ class TestStats(unittest.TestCase):
     def test_drop_guard_allows_normal_drop(self):
         with tempfile.TemporaryDirectory() as td:
             readme, out = make_fixture(td)
-            text = readme.read_text(encoding="utf-8").replace(
-                "adblock_adguard  999 条", "adblock_adguard  4 条")
+            text = readme.read_text(encoding="utf-8").replace("adguard  999 条", "adguard  4 条")
             readme.write_text(text, encoding="utf-8")
             # 4 → 3 是 25% 跌幅，用 30% 阈值放行
             new_text = urs.update_readme(readme, out, max_drop_pct=30)
-            self.assertIn("adblock_adguard  3 条", new_text)
+            self.assertIn("adguard  3 条", new_text)
 
     def test_drop_guard_disabled_by_default(self):
         with tempfile.TemporaryDirectory() as td:
             readme, out = make_fixture(td)
             new_text = urs.update_readme(readme, out)
-            self.assertIn("adblock_adguard  3 条", new_text)
+            self.assertIn("adguard  3 条", new_text)
 
 
 if __name__ == "__main__":
     unittest.main()
-
