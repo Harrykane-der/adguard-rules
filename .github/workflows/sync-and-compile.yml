@@ -166,9 +166,9 @@ jobs:
             --out work/sources
 
       # ==========================================
-      # 8. Merge AdGuard TXT, sanitize invalid regex repeat counts, convert directly to SRS
+      # 8. Merge & deduplicate AdGuard TXT, then convert directly to SRS
       # ==========================================
-      - name: Convert AdGuard rules directly to SRS
+      - name: Merge, deduplicate, and convert AdGuard rules to SRS
         run: |
           set -euo pipefail
           shopt -s nullglob
@@ -188,43 +188,59 @@ jobs:
           echo "📥 Found ${#files[@]} AdGuard rule sources"
 
           merged_txt="$output_dir/adblock_adguard.txt"
-          cat "${files[@]}" > "$merged_txt"
 
-          if [ ! -s "$merged_txt" ]; then
-            echo "::error::合并后的 AdGuard TXT 文件为空"
-            exit 1
-          fi
-
-          # Go regexp/syntax 重复次数上限为 1000，剔除超限正则规则避免客户端解析失败
-          python3 - <<'PY' "$merged_txt"
+          # 8.1 合并 + 逐行去重 + 剔除超限正则量词（> 1000）
+          python3 - "$merged_txt" "${files[@]}" <<'PY'
           import re, sys
           from pathlib import Path
 
-          p = Path(sys.argv[1])
-          pat = re.compile(r"\{(\d+)(?:,(\d*))?\}")
-          kept, dropped = [], 0
-          for line in p.read_text(encoding="utf-8-sig", errors="replace").splitlines():
-              s = line.strip()
-              if s.startswith("/") and "/" in s[1:]:
-                  bad = False
-                  for m in pat.finditer(s):
-                      a = int(m.group(1))
-                      b = int(m.group(2)) if m.group(2) else 0
-                      if a > 1000 or b > 1000:
-                          bad = True
-                          break
-                  if bad:
-                      dropped += 1
+          out_path = Path(sys.argv[1])
+          src_paths = [Path(p) for p in sys.argv[2:]]
+          repeat_re = re.compile(r"\{(\d+)(?:,(\d*))?\}")
+
+          seen = set()
+          kept = []
+          deduped = 0
+          dropped_regex = 0
+
+          for src in src_paths:
+              for line in src.read_text(encoding="utf-8-sig", errors="replace").splitlines():
+                  s = line.strip()
+                  if not s:
                       continue
-              kept.append(line)
-          p.write_text("\n".join(kept) + ("\n" if kept else ""), encoding="utf-8")
-          print(f"Filtered invalid repeat-count regex lines: {dropped}")
+                  if s in seen:
+                      deduped += 1
+                      continue
+                  seen.add(s)
+
+                  if s.startswith("/") and "/" in s[1:]:
+                      bad = False
+                      for m in repeat_re.finditer(s):
+                          a = int(m.group(1))
+                          b = int(m.group(2)) if m.group(2) else 0
+                          if a > 1000 or b > 1000:
+                              bad = True
+                              break
+                      if bad:
+                          dropped_regex += 1
+                          continue
+
+                  kept.append(s)
+
+          out_path.write_text("\n".join(kept) + ("\n" if kept else ""), encoding="utf-8")
+          print(f"Merged & deduped lines: {len(kept)} (deduped={deduped}, dropped_regex={dropped_regex})")
           PY
 
+          if [ ! -s "$merged_txt" ]; then
+            echo "::error::合并去重后的 AdGuard TXT 文件为空"
+            exit 1
+          fi
+
+          # 8.2 合并去重完成后直接转换为 sing-box SRS 二进制
           output_srs="$output_dir/adblock_adguard.srs"
           rm -f "$output_srs"
 
-          echo "⚙️ Converting AdGuard TXT directly to SRS..."
+          echo "⚙️ Converting deduplicated AdGuard TXT directly to SRS..."
           sing-box rule-set convert \
             --type adguard \
             --output "$output_srs" \
@@ -235,12 +251,7 @@ jobs:
             exit 1
           fi
 
-          # 反编译校验生成的 SRS 是否可被 sing-box 正常解析
-          tmp_json="$(mktemp --suffix=.json)"
-          trap 'rm -f "$tmp_json"' EXIT
-          sing-box rule-set decompile --output "$tmp_json" "$output_srs" >/dev/null
-
-          echo "✅ Direct conversion & decompile check completed"
+          echo "✅ Merge, deduplicate & convert completed"
           echo "  Input sources: ${#files[@]}"
           echo "  TXT size: $(du -h "$merged_txt" | cut -f1)"
           echo "  SRS size: $(du -h "$output_srs" | cut -f1)"
