@@ -31,8 +31,10 @@ DNS_TYPE_WHITELIST = {
     "NSEC", "NSEC3", "NSEC3PARAM", "WKS", "NULL",
 }
 
-# 正则体长度上限（防损坏/巨型正则拖垮下游 compile）
+# 正则体长度上限与 Go regexp/syntax 重复次数上限
 MAX_REGEX_LEN = 2048
+MAX_REPEAT_COUNT = 1000
+_REPEAT_RE = re.compile(r"\{(\d+)(?:,(\d*))?\}")
 
 
 @dataclass
@@ -58,12 +60,18 @@ class Parsed:
     ignored_reason: str = ""     # 非空表示该行被丢弃
 
 
+def _has_invalid_repeat(expr: str) -> bool:
+    for m in _REPEAT_RE.finditer(expr):
+        a = int(m.group(1))
+        b = int(m.group(2)) if m.group(2) else 0
+        if a > MAX_REPEAT_COUNT or b > MAX_REPEAT_COUNT:
+            return True
+    return False
+
+
 # ---------------------------------------------------------------- 解析
 
 def _is_domain_name(s: str) -> bool:
-    # 下划线在 DNS 中合法（SRV 记录 _sips._tcp.x.com、CDN 主机名 dl_dir.qq.com），
-    # 官方 IsDomainName 也接受，不能按 RFC1035 主机名规则排除。
-    # 域名大小写不敏感（||Fvid.atm.youku.com^ 属合法规则），校验时忽略大小写。
     return bool(re.fullmatch(r"[A-Za-z0-9._-]+", s)) and "." in s
 
 
@@ -87,36 +95,32 @@ def _parse_ip_cidr(line: str) -> Optional[str]:
     if explicit is not None:
         return f"{line}/{explicit}"
     if is_prefix:
-        # 10.0.0. → 10.0.0.0/24（与官方 parseADGuardIPCIDRLine 的 bitLen 一致）
         return f"{'.'.join(parts + ['0'] * (4 - len(parts)))}/{len(parts) * 8}"
     return line
 
 
 def _parse_hosts(line: str) -> Optional[Parsed]:
-    """hosts 行：接受 0.0.0.0 / :: / 127.0.0.0/8 回环（拦截语义等价），映射为精确域名。
-
-    支持 tab/多空格分隔与行内注释（0.0.0.0 example.com # comment）。
-    """
+    """hosts 行：接受 0.0.0.0 / :: / 127.0.0.0/8 回环（拦截语义等价），映射为精确域名。"""
     parts = line.split(None, 1)
     if len(parts) != 2:
         return None
     ip_part, rest = parts
-    domain = rest.split("#", 1)[0].strip()  # 剥离行内注释
+    domain = rest.split("#", 1)[0].strip()
     if not _is_domain_name(domain):
         return None
     if ip_part in ("0.0.0.0", "::"):
-        return Parsed(core=domain, source="hosts")
+        return Parsed(core=domain.lower(), source="hosts")
     try:
         loopback = ipaddress.ip_address(ip_part) in ipaddress.ip_network("127.0.0.0/8")
     except ValueError:
         loopback = False
     if loopback:
-        return Parsed(core=domain, source="hosts")
+        return Parsed(core=domain.lower(), source="hosts")
     return Parsed(core="", ignored_reason=f"hosts 非拦截 IP 被忽略: {line}")
 
 
 def _copy_modifiers(src: Parsed, dst: Parsed) -> None:
-    """把 $ 修饰符解析结果搬到正在解析的规则上（集中一处，避免漏字段）。"""
+    """把 $ 修饰符解析结果搬到正在解析的规则上。"""
     dst.is_important = src.is_important
     dst.query_types = list(src.query_types)
     dst.query_types_exclude = list(src.query_types_exclude)
@@ -135,18 +139,13 @@ def _parse_modifiers(params: str) -> Optional[Parsed]:
         elif name == "dnstype":
             if not value:
                 return None
-            # AdGuard 多值用 | 分隔：$dnstype=A|AAAA
-            # 取反写法 $dnstype=~A|~CNAME：官方语义是"排除这些类型后其余全部"，
-            # 且规范明确禁止混用（$dnstype=~A|B 等价于 $dnstype=B）。
             raw = [q.strip() for q in value.split("|") if q.strip()]
             negated = [q for q in raw if q.startswith("~")]
             positive = [q for q in raw if not q.startswith("~")]
             if negated and positive:
-                # 规范：$dnstype=~value1|value2 等效于 $dnstype=value2
                 raw = positive
             for q in raw:
                 name_only = q.lstrip("~").upper()
-                # 未知类型整行丢弃，避免下游 compile 失败
                 if name_only not in DNS_TYPE_WHITELIST:
                     return None
                 if q.startswith("~"):
@@ -157,9 +156,6 @@ def _parse_modifiers(params: str) -> Optional[Parsed]:
             if value not in ("0.0.0.0", "::"):
                 return None
         elif name == "denyallow":
-            # $denyallow=a.com|b.com：拦截范围内的这些域名放行。
-            # 官方说明为域名列表（非掩码），逐个校验后由 build_rules 转成
-            # 「主规则 AND NOT denyallow」结构。
             if not value:
                 return None
             for d in value.split("|"):
@@ -168,12 +164,8 @@ def _parse_modifiers(params: str) -> Optional[Parsed]:
                     return None
                 p.deny_allow.append(d)
         elif name == "badfilter":
-            # $badfilter：禁用文本相同的另一条基础规则，需在预处理阶段剔除，
-            # 这里只打标记，由 convert() 统一下手。
             p.is_badfilter = True
         elif name == "client":
-            # $client=IP|CIDR → source_ip_cidr；注：仅支持 IPv4（_parse_ip_cidr），
-            # IPv6 客户端与客户端名/标签无法映射，整行丢弃（fail-closed）
             if not value:
                 return None
             for c in value.split("|"):
@@ -182,7 +174,7 @@ def _parse_modifiers(params: str) -> Optional[Parsed]:
                     return None
                 p.source_ip_cidrs.append(cidr)
         else:
-            return None  # app/network/ctag/denyallow/to/... 官方也未支持
+            return None
     return p
 
 
@@ -192,25 +184,20 @@ def parse_line(raw: str) -> Optional[Parsed]:
     if not line or line.startswith(("!", "#", "[")):
         return None
 
-    # 0) IP / IP-CIDR（先于纯域名检查：1.1.1.1 同时匹配域名正则，但 AdGuard 语义是 IP）
     ip = _parse_ip_cidr(line)
     if ip is not None:
         return Parsed(core=ip, is_ip=True)
 
-    # 1) 纯域名（DNS 大小写不敏感，统一小写存储）
     if _is_domain_name(line):
         return Parsed(core=line.lower())
 
-    # 2) hosts 行
     hosts = _parse_hosts(line)
     if hosts is not None:
         return hosts
 
-    # 3) 通用语法
     rule = line
     p = Parsed(core="")
 
-    # 正则行带修饰符：/re/$important（正则体内部的 $ 是锚点，不参与）
     if rule.startswith("/"):
         m = re.fullmatch(r"(/.*/)(\$.*)?", rule)
         if m and m.group(2):
@@ -229,42 +216,32 @@ def parse_line(raw: str) -> Optional[Parsed]:
     if rule.startswith("@@"):
         p.is_exclude = True
         rule = rule[2:]
-    # 尾随 "|" 是冗余的结束锚点，官方 convertor.go 直接 TrimSuffix 丢弃。
-    # 例：@@||trackcmp.net^| 等价于 @@||trackcmp.net^（白名单必须保留）。
     rule = rule.rstrip("|")
     if rule.startswith("||"):
         p.is_suffix = True
         rule = rule[2:]
     elif rule.startswith("|"):
-        # |x 是"域名开头锚定"而非精确匹配：官方 |example.gov 匹配
-        # example.gov 与 example.gov.cn，但不匹配 www.example.gov。
         p.is_start = True
         rule = rule[1:]
 
     if rule.endswith("^"):
         rule = rule[:-1]
         p.has_end = True
-        # 无 || 前缀的 "x^" 是 AdGuard 子串匹配：官方测试 example.net^ 匹配
-        # isexample.net（域名任意位置以完整标签边界包含 x），与 domain_suffix
-        # 的"自身或其子域"不同，需转 domain_regex。
         if not p.is_suffix and not p.is_start:
             p.is_substring = True
     elif p.is_suffix:
-        # ||x（无 ^）：AdGuard 语义是 x 之后不限（官方测试 ||example.edu 匹配
-        # example.edu.cn），domain_suffix 表达不了（example.edu.cn 不是 example.edu
-        # 的子域），转 domain_regex。
         p.suffix_loose = True
 
-    # 正则
     if rule.startswith("/") and rule.endswith("/"):
         body = rule[1:-1]
         if len(body) > MAX_REGEX_LEN:
             return Parsed(core="", ignored_reason=f"正则超长丢弃（>{MAX_REGEX_LEN} 字符）: {line}")
+        if _has_invalid_repeat(body):
+            return Parsed(core="", ignored_reason=f"正则量词超限丢弃（>{MAX_REPEAT_COUNT}）: {line}")
         p.is_regexp = True
         p.core = body
         return p
 
-    # 非正则：scheme 截断、路径/query/cosmetic 等丢弃
     if "://" in rule:
         p.is_suffix = True
         rule = rule.split("://", 1)[1]
@@ -277,10 +254,6 @@ def parse_line(raw: str) -> Optional[Parsed]:
     if "~" in rule:
         return Parsed(core="", ignored_reason=f"~ 排除修饰符丢弃: {line}")
 
-    # 注：不带锚点的纯 IP 行已在函数开头（步骤 0）处理为 ip_cidr；
-    # 带锚点的 ||1.2.3.4^ 按官方语义是域名规则（IsDomainName 接受 IP 串），走下方域名分支。
-
-    # 无锚点且带修饰符的纯 IP（如 1.1.1.1$dnstype=A）：修饰符已剥离，rule 是裸 IP → ip_cidr
     if not p.is_suffix and not p.is_start and not p.is_substring and not p.is_exclude:
         ip2 = _parse_ip_cidr(rule)
         if ip2 is not None:
@@ -288,16 +261,14 @@ def parse_line(raw: str) -> Optional[Parsed]:
             p.core = ip2
             return p
 
-    # 端口：example.com:8080（1–65535，越界丢弃）
     if ":" in rule:
         domain_part, _, port_part = rule.rpartition(":")
         if (_is_domain_name(domain_part) and re.fullmatch(r"\d+", port_part)
                 and 1 <= int(port_part) <= 65535):
-            p.core = domain_part
+            p.core = domain_part.lower()
             p.ports = [int(port_part)]
             return p
 
-    # 域名合法性（允许 * 通配符与 ./- 开头）
     if not rule:
         return Parsed(core="", ignored_reason="空域名丢弃")
     check = rule.replace("*", "x")
@@ -305,54 +276,39 @@ def parse_line(raw: str) -> Optional[Parsed]:
     if not _is_domain_name(check):
         return Parsed(core="", ignored_reason=f"非法域名丢弃: {line}")
 
-    p.core = rule.lower()  # DNS 大小写不敏感
+    p.core = rule.lower()
     return p
 
 
 # ---------------------------------------------------------------- 分组/生成
 
 def _regex_escape_domain(d: str) -> str:
-    """AdGuard 通配符域名转正则：* → .*（任意字符序列），其余转义。"""
     return "".join(".*" if c == WILDCARD else re.escape(c) for c in d)
 
 
 def _to_regex(parsed: Parsed) -> str:
-    """把不能进 domain/domain_suffix 的规则转成正则。"""
     core = parsed.core
     if parsed.is_regexp:
         return core
     if parsed.is_start:
-        # |x（开头锚定）：域名以 x 开头，x 后不限（官方 |example.gov 匹配
-        # example.gov.cn，但不匹配 www.example.gov / notexample.gov）。
         if parsed.has_end:
-            # |x^ 要求整串等于 x（前锚 + 后锚），与精确 domain 等价
             return rf"^{_regex_escape_domain(core)}$"
         return rf"^{_regex_escape_domain(core)}"
     if parsed.is_substring:
-        # x^ → 域名以 x 结尾（子串语义，官方测试 isexample.net 也匹配）
         return rf"{_regex_escape_domain(core)}$"
     if parsed.suffix_loose:
-        # ||x（无 ^）：AdGuard 语义是"域名以 x 开头或 x 是其完整标签后缀"，x 后
-        # 不限。官方测试 ||example.edu 匹配 example.edu.cn；同时放宽到
-        # example.education（x 后任意字符，AdGuard 无 ^ 时不限域名结束）。
-        # 前缀 (.+\.) 保证 x 是完整标签边界：不匹配 notexample.edu。
         return rf"^(.+\.)?{_regex_escape_domain(core)}"
     if parsed.is_suffix and core.startswith("*."):
-        # ||*.x^ 仅子域：x 的子域（不含 x 本身）
         return rf"^.+\.{_regex_escape_domain(core[2:])}$"
-    if WILDCARD in core:
-        # 通配符：* → .*（AdGuard 语义：任意字符序列）
-        body = _regex_escape_domain(core)
-        if parsed.is_suffix:
-            # ||ad*.x^ → (^|\.)ad.*\.x$（匹配 x 的任意子域，含 ad 开头的层级）
-            return rf"(^|\.){body}$"
-        return rf"^{body}$"
+    body = _regex_escape_domain(core)
+    if parsed.is_suffix:
+        return rf"(^|\.){body}$"
+    return rf"^{body}$"
 
 
 def _rule_kind(p: Parsed) -> str:
     if p.is_ip:
         return "ip_cidr"
-    # |x^ 两个锚点齐全 → 等价精确匹配，直接进 domain（体积更小、无需正则）
     if p.is_start and p.has_end and WILDCARD not in p.core:
         return "domain"
     if (p.is_regexp or p.is_start or p.is_substring or p.suffix_loose
@@ -364,11 +320,6 @@ def _rule_kind(p: Parsed) -> str:
 
 
 def _dedupe_subdomains(domains: set[str]) -> set[str]:
-    """删除被同列表内父域后缀覆盖的子域（语义等价，仅精简体积）。
-
-    例：ads.com 覆盖 sub.ads.com → 删除 sub.ads.com。
-    仅适用于 domain_suffix（后缀匹配才有覆盖关系）；O(n×标签数)。
-    """
     domain_set = set(domains)
     kept = set()
     for d in domains:
@@ -380,12 +331,6 @@ def _dedupe_subdomains(domains: set[str]) -> set[str]:
 
 
 def _rule_signature(p: Parsed) -> tuple:
-    """$badfilter 的匹配键：除 badfilter 外的全部生效条件。
-
-    AdGuard 语义是「文本相同的基础规则被禁用」，即 pattern 与其余修饰符
-    都一致、只是多了 badfilter。这里用解析后的结构化字段做键，比原始文本
-    更稳（顺序/空白差异不影响）。
-    """
     return (
         p.is_exclude, p.is_suffix, p.is_start, p.has_end, p.is_substring,
         p.suffix_loose, p.is_regexp, p.is_important, p.is_ip,
@@ -408,7 +353,6 @@ def _mod_key(p: Parsed):
 
 
 def build_rules(parsed_list: list[Parsed]) -> list[dict]:
-    """按官方分组逻辑（important/exclude 分层 + 类别/修饰符分桶）生成无头规则 JSON。"""
     groups: dict[tuple, dict] = {}
     for p in parsed_list:
         gkey = (p.is_important, p.is_exclude, _rule_kind(p), _mod_key(p))
@@ -432,8 +376,6 @@ def build_rules(parsed_list: list[Parsed]) -> list[dict]:
         if p.query_types:
             r["query_type"] = sorted(p.query_types)
         if p.query_types_exclude:
-            # sing-box 没有 query_type 取反字段，用 logical and + invert 表达
-            # 「查询类型不属于这些」。包成单层逻辑规则，与域名部分 AND 相连。
             r = {"type": "logical", "mode": "and", "rules": [
                 {"invert": True, "query_type": sorted(p.query_types_exclude)},
                 r,
@@ -443,8 +385,6 @@ def build_rules(parsed_list: list[Parsed]) -> list[dict]:
         if p.source_ip_cidrs:
             r["source_ip_cidr"] = sorted(p.source_ip_cidrs)
         if p.deny_allow:
-            # $denyallow=a.com|b.com：主规则命中，但这些域名放行。
-            # 等价于「主规则 AND NOT (a.com 或 *.a.com ...)」。
             r = {"type": "logical", "mode": "and", "rules": [
                 {"invert": True, "domain_suffix": sorted(p.deny_allow)},
                 r,
@@ -452,11 +392,6 @@ def build_rules(parsed_list: list[Parsed]) -> list[dict]:
         return r
 
     def merged(gs: list[dict]) -> list[dict]:
-        """按 mod_key 合并；不同修饰符桶必须拆成多条（同条 default rule 内多字段是 AND）。
-
-        含 denyallow / dnstype 取反的组会产出逻辑规则（含 "type": "logical"），
-        无法按字段名合并，直接原样保留并单独成条。
-        """
         plain_fields: dict = {}
         logical_rules: list[dict] = []
         for g in gs:
@@ -472,7 +407,6 @@ def build_rules(parsed_list: list[Parsed]) -> list[dict]:
         return out + logical_rules
 
     def wrap_or(gs: list[dict]) -> dict:
-        """多条规则包 logical or（rules 间是 OR）。"""
         rules = merged(gs)
         if len(rules) == 1:
             return rules[0]
@@ -485,7 +419,7 @@ def build_rules(parsed_list: list[Parsed]) -> list[dict]:
          imp if is_imp else
          excl if is_exc else plain).append(g)
 
-    never = {"domain": ["__singbox_never_match__"]}  # 空主规则占位（default 规则需非零字段）
+    never = {"domain": ["__singbox_never_match__"]}
     current: Optional[dict] = wrap_or(plain) if plain else None
     if excl:
         current = {"type": "logical", "mode": "and",
@@ -500,12 +434,6 @@ def build_rules(parsed_list: list[Parsed]) -> list[dict]:
 
 
 def convert(text: str, *, source: str = "auto") -> dict:
-    """解析并转换 AdGuard/hosts 文本为无头规则 JSON。
-
-    source: adguard | hosts | auto。
-    auto（默认）：逐行识别语法类别（hosts 行 → hosts，其余 → adguard）；
-    显式指定时整文件归属该类别（用于产物分桶）。
-    """
     if source not in ("adguard", "hosts", "auto"):
         raise ValueError(f"未知 source: {source}")
     parsed: list[Parsed] = []
@@ -519,7 +447,6 @@ def convert(text: str, *, source: str = "auto") -> dict:
             ignored.append(p.ignored_reason)
             continue
         if p.is_badfilter:
-            # $badfilter 禁用"去掉 badfilter 后文本相同"的基础规则
             badfilter_keys.add(_rule_signature(p))
             continue
         if source != "auto":
@@ -537,23 +464,16 @@ _DOMAIN_FIELDS = ("domain", "domain_suffix", "domain_regex")
 
 
 def _cond_key(rule: dict) -> str:
-    """规则的条件签名：除域名类字段外的全部键（invert/query_type/port/...）。
-
-    仅条件签名相同的规则之间才允许做精确域名剪枝——不同条件的规则是
-    不同分支（同一条 default rule 内多条件是 AND），剪枝会改变语义。
-    """
     cond = {k: v for k, v in rule.items() if k not in _DOMAIN_FIELDS}
     return json.dumps(cond, sort_keys=True, ensure_ascii=False)
 
 
 def _domain_covered(domain: str, suffixes: set[str]) -> bool:
-    """domain 自身或任一父域是否已在该 suffix 集合中（suffix 覆盖自身+子域）。"""
     parts = domain.split(".")
     return any(".".join(parts[i:]) in suffixes for i in range(len(parts)))
 
 
 def _or_scopes(rules: list[dict]) -> list[list[dict]]:
-    """收集所有「同级 OR」规则列表（dedupe 只在这些作用域内安全）。"""
     scopes = [rules]
     for r in rules:
         if r.get("type") == "logical" and r.get("mode") == "or" and not r.get("invert"):
@@ -563,11 +483,6 @@ def _or_scopes(rules: list[dict]) -> list[list[dict]]:
 
 def _collect_domain_sets(rules: list[dict], positive: dict[str, set[str]],
                          excluded: set[str]) -> None:
-    """递归收集正向拦截后缀（可作为覆盖依据）与排除名单（不可被动刀）。
-
-    - 非 invert 分支里的 domain_suffix → positive[条件签名]
-    - 任何 invert 分支里的域名/suffix → excluded（白名单或反向规则，必须保留）
-    """
     for r in rules:
         if r.get("type") == "logical":
             if r.get("invert"):
@@ -584,17 +499,6 @@ def _collect_domain_sets(rules: list[dict], positive: dict[str, set[str]],
 
 
 def prune_redundant_domains(rules: list[dict]) -> list[dict]:
-    """剪掉已被 domain_suffix 完全覆盖的精确 domain 条目（语义等价）。
-
-    domain_suffix "x.com" 同时匹配 x.com 及其所有子域，因此 domain 里的
-    "x.com"、"a.x.com" 都是冗余的。典型收益：合并产物中 hosts 源的
-    精确域名被 adguard 源的宽泛后缀覆盖，可整体删除而不改变拦截范围。
-
-    安全边界：
-    - 只删「同级 OR 作用域」里的正向规则（OR 兄弟分支仍覆盖该域名）；
-    - 只跨「条件签名相同」的规则取材（query_type/port/source_ip_cidr 必须一致）；
-    - 命中排除名单（@@ 白名单/反向规则）的域名一律保留。
-    """
     positive: dict[str, set[str]] = {}
     excluded: set[str] = set()
     _collect_domain_sets(rules, positive, excluded)
@@ -613,12 +517,11 @@ def prune_redundant_domains(rules: list[dict]) -> list[dict]:
             if kept:
                 r["domain"] = kept
             else:
-                scope.remove(r)  # 精确域名全被覆盖且无其他匹配字段 → 该条恒不命中
+                scope.remove(r)
     return rules
 
 
 def _merge_dedupe_texts(texts: list[str]) -> str:
-    """原始行逐行去重（保留首次出现的行），用于生成合并后的原始规则文件。"""
     seen: set[str] = set()
     out: list[str] = []
     for text in texts:
@@ -633,13 +536,6 @@ def _merge_dedupe_texts(texts: list[str]) -> str:
 
 def convert_all(adguard_sources: list[tuple[str, str]],
                 hosts_sources: list[tuple[str, str]]) -> dict:
-    """完整产物：每个源单独转换（内部审计用）+ 单一合并去重产物。
-
-    adguard_sources / hosts_sources: [(name, text), ...]
-    返回:
-      per_source: {"adguard": {name: rules}, "hosts": {name: rules}}
-      merged:     {"adguard": {"text": 合并去重原始 AdGuard 文本, "rules": ...}}
-    """
     per_source: dict = {"adguard": {}, "hosts": {}}
     ignored: list[str] = []
     for name, text in adguard_sources:
@@ -655,9 +551,8 @@ def convert_all(adguard_sources: list[tuple[str, str]],
     texts = [t for _, t in adguard_sources] + [t for _, t in hosts_sources]
     if texts:
         text = _merge_dedupe_texts(texts)
-        # auto：混合输入时逐行识别语法（hosts 行按精确域名处理）
         rules = prune_redundant_domains(convert(text, source="auto")["rules"])
-        if rules:  # 无有效规则则不生成空产物
+        if rules:
             merged["adguard"] = {"text": text, "rules": rules}
     return {"per_source": per_source, "merged": merged, "_ignored": ignored}
 
@@ -665,21 +560,14 @@ def convert_all(adguard_sources: list[tuple[str, str]],
 def write_output_tree(out_dir: Path, result: dict,
                       adguard_sources: list[tuple[str, str]],
                       hosts_sources: list[tuple[str, str]]) -> None:
-    """写入产物目录树：
-
-    sources/    上游原始文件（按语法分类，本地调试用；不入库）
-    merged/     合并去重产物（原始文件 + json）
-    """
     out = out_dir
     out.mkdir(parents=True, exist_ok=True)
-    # ① sources/：上游原始文件（按语法分类）
     for kind, srcs in (("adguard", adguard_sources), ("hosts", hosts_sources)):
         for name, text in srcs:
             p = out / "sources" / kind / name
             p.parent.mkdir(parents=True, exist_ok=True)
             p.write_text(text, encoding="utf-8")
             print(f"written: {p}", file=sys.stderr)
-    # ② merged/：合并去重产物（原始文件 + json；srs 由 CI 补）
     for name, m in result["merged"].items():
         d = out / "merged" / name
         d.mkdir(parents=True, exist_ok=True)
@@ -694,7 +582,6 @@ def write_output_tree(out_dir: Path, result: dict,
 
 def _check_name_conflicts(adguard_sources: list[tuple[str, str]],
                           hosts_sources: list[tuple[str, str]]) -> list[str]:
-    """同类输入内 stem 重复 → sources/ 副本互相覆盖，需报错。"""
     errors: list[str] = []
     for kind, srcs in (("adguard", adguard_sources), ("hosts", hosts_sources)):
         stems = [Path(n).stem for n, _ in srcs]
