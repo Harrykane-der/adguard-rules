@@ -251,6 +251,14 @@ jobs:
             exit 1
           fi
 
+          # 8.3 生成配套 JSON（不影响上方直转 SRS）
+          tmp_json_dir="$(mktemp -d)"
+          trap 'rm -rf "$tmp_json_dir"' EXIT
+          python3 scripts/adguard2headless.py \
+            --adguard "$merged_txt" \
+            -o "$tmp_json_dir"
+          cp "$tmp_json_dir/merged/adguard/adblock_adguard.json" "$output_dir/adblock_adguard.json"
+
           echo "✅ Merge, deduplicate & convert completed"
           echo "  Input sources: ${#files[@]}"
           echo "  TXT size: $(du -h "$merged_txt" | cut -f1)"
@@ -265,7 +273,7 @@ jobs:
 
           out_dir="work/out/merged/adguard"
 
-          for ext in srs txt; do
+          for ext in srs txt json; do
             target="${out_dir}/adblock_adguard.${ext}"
 
             if [ ! -s "$target" ]; then
@@ -310,7 +318,7 @@ jobs:
             echo "| Rule-set | Size |"
             echo "|------|------|"
 
-            for f in work/out/merged/adguard/adblock_adguard.{srs,txt}; do
+            for f in work/out/merged/adguard/adblock_adguard.{srs,txt,json}; do
               [ -e "$f" ] || continue
 
               name=${f#work/out/}
@@ -404,10 +412,7 @@ jobs:
           done
 
       # ==========================================
-      # 13. Commit and Push
-      # ==========================================
- # ==========================================
-      # 13. Commit and Push
+      # 13. Commit and Push (current repository)
       # ==========================================
       - name: Commit and Push
         run: |
@@ -417,6 +422,7 @@ jobs:
           git config --local user.name "github-actions[bot]"
 
           git add work/out/ README.md sources.json scripts/ tests/ .github/
+          # 如果 work/out 在 .gitignore 中，改为: git add -f work/out/ README.md sources.json scripts/ tests/ .github/
 
           if git diff --cached --quiet; then
             echo "No changes to commit."
