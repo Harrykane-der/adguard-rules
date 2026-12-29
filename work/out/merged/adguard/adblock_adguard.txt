@@ -511092,10 +511092,10 @@ boyfriendtv.com,ashemaletube.com,pornoxo.com##body {background-image:none;}
 ! xhamster
 ! *** easylist:easylist_adult/adult_allowlist_popup.txt ***
 [Adblock Plus 1.1]
-! Version: 202612291030
+! Version: 202612291034
 ! Title: EasyPrivacy
-! Last modified: 29 Dec 2026 10:30 UTC
-! Commit: 5359b9563db55b2b5f575013b48385b365de13ba
+! Last modified: 29 Dec 2026 10:34 UTC
+! Commit: 27d6279886f2e6f69200c8f37f04a15bbde47adf
 ! *** easylist:template_header.txt ***
 ! GitHub issues: https://github.com/easylist/easylist/issues
 ! GitHub pull requests: https://github.com/easylist/easylist/pulls
@@ -516484,10 +516484,7 @@ ekitan.com##+js(set, initHomesTracking, noopFunc)
 ! ---------- Ukrainian ----------
 ! ---------- Vietnamese ----------
 ! ---------- Anti-Adblock ----------
-! Version: 202612291034
 ! Title: Fanboy's Annoyance List
-! Last modified: 29 Dec 2026 10:34 UTC
-! Commit: 27d6279886f2e6f69200c8f37f04a15bbde47adf
 ! --------------------------General blocking rules-----------------------------!
 ! *** easylist:fanboy-addon/fanboy_annoyance_general_block.txt ***
 ! fanboy_annoyance_general_block.txt
