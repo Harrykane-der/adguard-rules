@@ -8,5 +8,5 @@ work/sources/
 
 # 产物策略：
 #   - work/out/sources/**  上游原件副本不入库（上游仓库已有）
-#   - merged/adguard/{adguard.srs, adguard.txt, adguard.json} 全部入库
+#   - merged/adguard/{adblock_adguard.srs, adblock_adguard.txt, adblock_adguard.json} 全部入库
 work/out/sources/
