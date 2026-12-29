@@ -95,17 +95,22 @@ jobs:
 
           curl -fSL --retry 3 --retry-all-errors "$url" -o sing-box.tar.gz
 
+          # SHA-256 verification
           expected=""
+
           digest=$(gh api "repos/SagerNet/sing-box/releases/tags/${tag}" \
             --jq ".assets[] | select(.name == \"${asset}\") | .digest // empty" || true)
 
           if [[ -n "$digest" ]]; then
             expected="${digest#sha256:}"
             echo "checksum source: release asset digest"
+
           elif curl -fsSL --retry 2 --retry-all-errors \
             "${url}.sha256sum" -o sing-box.tar.gz.sha256sum 2>/dev/null; then
+
             expected=$(grep -oE '[0-9a-fA-F]{64}' \
               sing-box.tar.gz.sha256sum | head -1 | tr 'A-F' 'a-f')
+
             echo "checksum source: .sha256sum sidecar"
           fi
 
@@ -116,14 +121,18 @@ jobs:
 
           if [[ -z "$expected" ]]; then
             echo "::warning::上游未提供 sha256，跳过校验"
+
           elif [[ "$expected" != "$actual" ]]; then
             echo "::error::sing-box 二进制 checksum 校验失败"
             exit 1
           fi
 
           tar -xzf sing-box.tar.gz
+
           mkdir -p "$HOME/.local/bin"
+
           mv sing-box-*/sing-box "$HOME/.local/bin/"
+
           rm -rf sing-box.tar.gz sing-box-* sing-box.tar.gz.sha256sum
 
       # ==========================================
@@ -134,6 +143,7 @@ jobs:
           set -euo pipefail
 
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
           version=$("$HOME/.local/bin/sing-box" version | head -1)
 
           echo "installed: $version"
@@ -156,7 +166,7 @@ jobs:
             --out work/sources
 
       # ==========================================
-      # 8. Merge AdGuard TXT and convert directly to SRS
+      # 8. Merge AdGuard TXT, sanitize invalid regex repeat counts, convert directly to SRS
       # ==========================================
       - name: Convert AdGuard rules directly to SRS
         run: |
@@ -185,6 +195,32 @@ jobs:
             exit 1
           fi
 
+          # Go regexp/syntax 重复次数上限为 1000，剔除超限正则规则避免客户端解析失败
+          python3 - <<'PY' "$merged_txt"
+          import re, sys
+          from pathlib import Path
+
+          p = Path(sys.argv[1])
+          pat = re.compile(r"\{(\d+)(?:,(\d*))?\}")
+          kept, dropped = [], 0
+          for line in p.read_text(encoding="utf-8-sig", errors="replace").splitlines():
+              s = line.strip()
+              if s.startswith("/") and "/" in s[1:]:
+                  bad = False
+                  for m in pat.finditer(s):
+                      a = int(m.group(1))
+                      b = int(m.group(2)) if m.group(2) else 0
+                      if a > 1000 or b > 1000:
+                          bad = True
+                          break
+                  if bad:
+                      dropped += 1
+                      continue
+              kept.append(line)
+          p.write_text("\n".join(kept) + ("\n" if kept else ""), encoding="utf-8")
+          print(f"Filtered invalid repeat-count regex lines: {dropped}")
+          PY
+
           output_srs="$output_dir/adblock_adguard.srs"
           rm -f "$output_srs"
 
@@ -199,7 +235,12 @@ jobs:
             exit 1
           fi
 
-          echo "✅ Direct conversion completed"
+          # 反编译校验生成的 SRS 是否可被 sing-box 正常解析
+          tmp_json="$(mktemp --suffix=.json)"
+          trap 'rm -f "$tmp_json"' EXIT
+          sing-box rule-set decompile --output "$tmp_json" "$output_srs" >/dev/null
+
+          echo "✅ Direct conversion & decompile check completed"
           echo "  Input sources: ${#files[@]}"
           echo "  TXT size: $(du -h "$merged_txt" | cut -f1)"
           echo "  SRS size: $(du -h "$output_srs" | cut -f1)"
@@ -215,6 +256,7 @@ jobs:
 
           for ext in srs txt; do
             target="${out_dir}/adblock_adguard.${ext}"
+
             if [ ! -s "$target" ]; then
               echo "::error::缺少或为空的产物: $target"
               exit 1
@@ -256,12 +298,16 @@ jobs:
             echo ""
             echo "| Rule-set | Size |"
             echo "|------|------|"
+
             for f in work/out/merged/adguard/adblock_adguard.{srs,txt}; do
               [ -e "$f" ] || continue
+
               name=${f#work/out/}
               size=$(du -h "$f" | cut -f1)
+
               echo "| \`${name}\` | ${size} |"
             done
+
             echo ""
             echo "🕐 Updated: $(TZ=Asia/Shanghai date +'%Y-%m-%d %H:%M UTC+8')"
           } >> "$GITHUB_STEP_SUMMARY"
@@ -284,23 +330,29 @@ jobs:
           fi
 
           src_srs="${GITHUB_WORKSPACE}/work/out/merged/adguard/adblock_adguard.srs"
+
           if [ ! -s "$src_srs" ]; then
             echo "::error::Missing or empty artifact: $src_srs"
             exit 1
           fi
 
           remote_url="https://x-access-token:${TARGET_TOKEN}@github.com/${TARGET_OWNER}/${TARGET_REPO}.git"
+
           stage_dir="$(mktemp -d)"
+
           trap 'rm -rf "$stage_dir"' EXIT
 
           git config --global --add safe.directory "$stage_dir"
 
           if git clone --depth 1 --branch "${TARGET_BRANCH}" \
             "$remote_url" "$stage_dir" 2>/dev/null; then
+
             cd "$stage_dir"
+
           else
             git init -b "${TARGET_BRANCH}" "$stage_dir"
             cd "$stage_dir"
+
             git remote add origin "$remote_url"
           fi
 
@@ -308,6 +360,7 @@ jobs:
 
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git config user.name "github-actions[bot]"
+
           git add adblock_adguard.srs
 
           if git diff --cached --quiet; then
@@ -316,6 +369,7 @@ jobs:
           fi
 
           commit_msg="chore(rule_set): update adblock_adguard.srs - $(TZ=Asia/Shanghai date +'%Y-%m-%d %H:%M UTC+8')"
+
           git commit -m "$commit_msg"
 
           for attempt in 1 2 3; do
@@ -330,8 +384,11 @@ jobs:
             fi
 
             echo "Push rejected, rebasing/resetting to latest ${TARGET_BRANCH} (attempt $attempt)..."
+
             git fetch origin "${TARGET_BRANCH}"
+
             git reset --soft "origin/${TARGET_BRANCH}"
+
             git commit --amend -m "$commit_msg" || true
           done
 
@@ -350,7 +407,7 @@ jobs:
           if git diff --quiet && git diff --staged --quiet; then
             echo "No changes to commit."
           else
-            git commit -m "chore: update ad rules - $(date +'%Y-%m-%d')"
             git pull --rebase origin main
+            git commit -m "chore: update ad rules - $(date +'%Y-%m-%d')"
             git push
           fi
