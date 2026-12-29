@@ -13,7 +13,7 @@ on:
       - '.github/workflows/**'
 
 concurrency:
-  group: sync-and-compile
+  group: sync-and-compile-ruleset-for-singbox-and-mihomo-rule_set
   cancel-in-progress: false
 
 jobs:
@@ -195,6 +195,69 @@ jobs:
           done
           echo "" >> "$GITHUB_STEP_SUMMARY"
           echo "🕐 Updated: $(TZ=Asia/Shanghai date +'%Y-%m-%d %H:%M UTC+8')" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Push artifacts to target repository (rule_set branch)
+        env:
+          TARGET_TOKEN: ${{ secrets.PERSON_TOKEN }}
+          TARGET_OWNER: ${{ github.repository_owner }}
+          TARGET_REPO: ruleset-for-singbox-and-mihomo
+          TARGET_BRANCH: rule_set
+        run: |
+          set -euo pipefail
+          if [ -z "${TARGET_TOKEN:-}" ]; then
+            echo "::error::Missing PERSON_TOKEN secret"
+            exit 1
+          fi
+
+          src_srs="${GITHUB_WORKSPACE}/work/out/merged/adguard/adblock_adguard.srs"
+          if [ ! -s "$src_srs" ]; then
+            echo "::error::Missing or empty artifact: $src_srs"
+            exit 1
+          fi
+
+          remote_url="https://x-access-token:${TARGET_TOKEN}@github.com/${TARGET_OWNER}/${TARGET_REPO}.git"
+          stage_dir="$(mktemp -d)"
+          trap 'rm -rf "$stage_dir"' EXIT
+
+          git config --global --add safe.directory "$stage_dir"
+
+          # 拉取目标仓库的 rule_set 分支并保留原有文件；若尚不存在则创建分支
+          if git clone --depth 1 --branch "${TARGET_BRANCH}" "$remote_url" "$stage_dir" 2>/dev/null; then
+            cd "$stage_dir"
+          else
+            git init -b "${TARGET_BRANCH}" "$stage_dir"
+            cd "$stage_dir"
+            git remote add origin "$remote_url"
+          fi
+
+          cp "$src_srs" ./adblock_adguard.srs
+
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.name "github-actions[bot]"
+          git add adblock_adguard.srs
+
+          if git diff --cached --quiet; then
+            echo "No adblock_adguard.srs changes to push to ${TARGET_OWNER}/${TARGET_REPO}@${TARGET_BRANCH}."
+            exit 0
+          fi
+
+          commit_msg="chore(rule_set): update adblock_adguard.srs - $(TZ=Asia/Shanghai date +'%Y-%m-%d %H:%M UTC+8')"
+          git commit -m "$commit_msg"
+
+          for attempt in 1 2 3; do
+            if git push -u origin "HEAD:${TARGET_BRANCH}"; then
+              echo "Pushed adblock_adguard.srs to ${TARGET_OWNER}/${TARGET_REPO}@${TARGET_BRANCH}"
+              break
+            fi
+            if [ "$attempt" -eq 3 ]; then
+              echo "::error::Failed to push after 3 attempts"
+              exit 1
+            fi
+            echo "Push rejected, rebasing/resetting to latest ${TARGET_BRANCH} (attempt $attempt)..."
+            git fetch origin "${TARGET_BRANCH}"
+            git reset --soft "origin/${TARGET_BRANCH}"
+            git commit --amend -m "$commit_msg" || true
+          done
 
       - name: Commit and Push
         run: |
