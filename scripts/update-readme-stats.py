@@ -6,8 +6,8 @@
 - 排除 __singbox_never_match__ 占位符
 - 端口数字（非字符串）不计入
 
-支持直转 .srs 模式（无 adblock_adguard.json 时自动反编译 .srs 统计，
-失败时回退统计去重后的 .txt 有效规则行数）。
+无 JSON 合并产物时直接回退统计去重后的 adblock_adguard.txt 有效规则行数，
+不执行 .srs 反编译或字节头校验。
 
 用法: python3 scripts/update-readme-stats.py [--readme README.md] [--out work/out]
 """
@@ -15,9 +15,7 @@
 import argparse
 import json
 import re
-import subprocess
 import sys
-import tempfile
 from pathlib import Path, PurePath
 
 _SCRIPTS_DIR = Path(__file__).resolve().parent
@@ -46,19 +44,6 @@ def count_string_entries(rules: list) -> int:
 def load_count(path: Path) -> int:
     data = json.loads(path.read_text(encoding="utf-8"))
     return count_string_entries(data.get("rules", []))
-
-
-def load_count_from_srs(srs_path: Path) -> int:
-    """通过 sing-box rule-set decompile 统计二进制 .srs 规则条目数。"""
-    with tempfile.TemporaryDirectory() as tmp:
-        json_path = Path(tmp) / "ruleset.json"
-        subprocess.run(
-            ["sing-box", "rule-set", "decompile", "--output", str(json_path), str(srs_path)],
-            check=True,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-        )
-        return load_count(json_path)
 
 
 def count_txt_rules(txt_path: Path) -> int:
@@ -102,20 +87,15 @@ def build_stats_block(out: Path,
         for cand in (base / f"adblock_{name}.json", base / f"{name}.json"):
             if cand.exists():
                 return load_count(cand)
-        srs = base / f"adblock_{name}.srs"
-        if srs.exists():
-            try:
-                return load_count_from_srs(srs)
-            except (OSError, subprocess.SubprocessError, json.JSONDecodeError):
-                txt = base / f"adblock_{name}.txt"
-                return count_txt_rules(txt) if txt.exists() else None
+        txt = base / f"adblock_{name}.txt"
+        if txt.exists():
+            return count_txt_rules(txt)
         return None
 
     a = merged("adguard")
     if a is None:
         raise RuntimeError(
-            f"缺少合并产物 {out / 'merged' / 'adguard' / 'adblock_adguard.srs'} "
-            f"或 {out / 'merged' / 'adguard' / 'adblock_adguard.json'}"
+            f"缺少合并产物 {out / 'merged' / 'adguard' / 'adblock_adguard.txt'}"
         )
     lines = ["📈 合并规则集（去重后）:",
              f"   adblock_adguard  {a:,} 条  （全部上游源合并去重）"]
