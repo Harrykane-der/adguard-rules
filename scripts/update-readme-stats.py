@@ -74,14 +74,18 @@ def collect_source_entries(sources_dir: Path, config: Path) -> list[tuple[str, i
 def build_stats_block(out: Path,
                       sources: list[tuple[str, int]] | None = None) -> str:
     def merged(name: str) -> int | None:
-        p = out / "merged" / name / f"{name}.json"
+        p = out / "merged" / name / f"adblock_{name}.json"
+        if not p.exists():
+            p = out / "merged" / name / f"{name}.json"
         return load_count(p) if p.exists() else None
 
     a = merged("adguard")
     if a is None:
-        raise RuntimeError("缺少合并产物 work/out/merged/adguard/adguard.json")
+        raise RuntimeError(
+            f"缺少合并产物 {out / 'merged' / 'adguard' / 'adblock_adguard.json'}"
+        )
     lines = ["📈 合并规则集（去重后）:",
-             f"   adguard  {a:,} 条  （全部上游源合并去重）"]
+             f"   adblock_adguard  {a:,} 条  （全部上游源合并去重）"]
     if sources:
         lines += ["", "📦 各规则源（规则数）:"]
         width = max(len(name) for name, _ in sources)
@@ -90,8 +94,8 @@ def build_stats_block(out: Path,
 
 
 def parse_merged_count(block: str) -> int | None:
-    """从统计块文本里取 adguard 条数（用于上游退化守卫）。"""
-    m = re.search(r"adguard\s+([\d,]+)\s*条", block)
+    """从统计块文本里取合并规则条数（用于上游退化守卫）。"""
+    m = re.search(r"(?:adblock_)?adguard\s+([\d,]+)\s*条", block)
     return int(m.group(1).replace(",", "")) if m else None
 
 
