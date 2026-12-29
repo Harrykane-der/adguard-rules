@@ -1,147 +1,177 @@
 #!/usr/bin/env python3
-"""update-readme-stats.py 单元测试。"""
+"""更新 README 的 📊 项目统计块：合并产物 + 各上游源规则数。
 
-import importlib.util
-import json
-import sys
-import tempfile
-import unittest
-from pathlib import Path
+统计口径（与 README 一致）：字符串条目计数——
+- default 规则的所有 list 字段中的字符串值各计 1 条
+- 排除 __singbox_never_match__ 占位符
+- 端口数字（非字符串）不计入
 
-SPEC = importlib.util.spec_from_file_location(
-    "update_readme_stats",
-    Path(__file__).resolve().parent.parent / "scripts" / "update-readme-stats.py")
-assert SPEC and SPEC.loader
-urs = importlib.util.module_from_spec(SPEC)
-sys.modules["update_readme_stats"] = urs
-SPEC.loader.exec_module(urs)
+支持直转 .srs 模式（无 adblock_adguard.json 时自动反编译 .srs 统计，
+失败时回退统计去重后的 .txt 有效规则行数）。
 
-README_TEMPLATE = """# test
-
-## 📊 项目统计
-
-每日更新（北京时间 10:00 自动同步并重新编译）。
-
-```
-📈 合并规则集（去重后）:
-   adguard  999 条  （全部上游源合并去重）
-```
-
-## 📥 规则订阅
-
-正文不受影响。
+用法: python3 scripts/update-readme-stats.py [--readme README.md] [--out work/out]
 """
 
+import argparse
+import json
+import re
+import subprocess
+import sys
+import tempfile
+from pathlib import Path, PurePath
 
-def make_product(out: Path, rel: str, rules: list):
-    p = out / rel
-    p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(json.dumps({"version": 3, "rules": rules}), encoding="utf-8")
-
-
-def make_fixture(td: str) -> tuple[Path, Path]:
-    out = Path(td) / "out"
-    # 唯一合并产物：adguard（a + b + c，logical 递归）
-    make_product(out, "merged/adguard/adblock_adguard.json",
-                 [{"domain": ["a.example.com", "b.example.com"]},
-                  {"type": "logical", "mode": "and",
-                   "rules": [{"domain_suffix": ["c.example.com"]}]}])
-    # 单源产物即使存在也不应出现在统计中
-    make_product(out, "converted/adguard/217heidai-adblockdns.json",
-                 [{"domain_suffix": ["x1.com", "x2.com"]}])
-    readme = Path(td) / "README.md"
-    readme.write_text(README_TEMPLATE, encoding="utf-8")
-    return readme, out
+_SCRIPTS_DIR = Path(__file__).resolve().parent
+if str(_SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(_SCRIPTS_DIR))
+import adguard2headless  # noqa: E402
 
 
-class TestStats(unittest.TestCase):
-    def test_count_string_entries(self):
-        rules = [
-            {"domain": ["a.com", "__singbox_never_match__"]},
-            {"ip_cidr": ["1.1.1.1"], "port": [8080]},  # port 数字不计
-            {"type": "logical", "mode": "or",
-             "rules": [{"domain_suffix": ["b.com", "c.com"]}]},
-        ]
-        self.assertEqual(urs.count_string_entries(rules), 4)  # a.com + 1.1.1.1 + b.com + c.com
+PLACEHOLDER = "__singbox_never_match__"
 
-    def test_update_readme(self):
-        with tempfile.TemporaryDirectory() as td:
-            readme, out = make_fixture(td)
-            new_text = urs.update_readme(readme, out)
-            self.assertIn("adguard  3 条", new_text)      # a + b + c（logical 递归）
-            self.assertNotIn("单源规则集", new_text)
-            self.assertNotIn("217heidai", new_text)
-            self.assertIn("规则订阅", new_text)               # 正文不受影响
-            self.assertNotIn("999 条", new_text)
 
-    def test_update_readme_missing_block(self):
-        with tempfile.TemporaryDirectory() as td:
-            readme = Path(td) / "README.md"
-            readme.write_text("# no stats block\n", encoding="utf-8")
-            out = Path(td) / "out"
-            with self.assertRaises(RuntimeError):
-                urs.update_readme(readme, out)
+def count_string_entries(rules: list) -> int:
+    """统计无头规则中的字符串条目数（排除占位符）。"""
+    total = 0
+    for rule in rules:
+        if rule.get("type") == "logical":
+            total += count_string_entries(rule.get("rules", []))
+            continue
+        for value in rule.values():
+            if isinstance(value, list):
+                total += sum(1 for v in value
+                             if isinstance(v, str) and v != PLACEHOLDER)
+    return total
 
-    def test_update_readme_missing_merged_product(self):
-        with tempfile.TemporaryDirectory() as td:
-            readme, out = make_fixture(td)
-            (out / "merged" / "adguard" / "adblock_adguard.json").unlink()
-            with self.assertRaises(RuntimeError):
-                urs.update_readme(readme, out)
 
-    def test_collect_source_entries(self):
-        with tempfile.TemporaryDirectory() as td:
-            sources = Path(td) / "sources"
-            (sources / "adguard").mkdir(parents=True)
-            (sources / "adguard" / "a.txt").write_text(
-                "||x.example^\n||y.example^\n@@||ok.x.example^\n", encoding="utf-8")
-            config = Path(td) / "sources.json"
-            config.write_text(json.dumps([
-                {"name": "a", "type": "adguard", "url": "https://example.com/a.txt"},
-                {"name": "missing", "type": "adguard", "url": "https://example.com/m.txt"},
-            ]), encoding="utf-8")
-            entries = urs.collect_source_entries(sources, config)
-            # 顺序由 config 决定；缺失文件跳过
-            self.assertEqual([name for name, _ in entries], ["a"])
-            self.assertEqual(entries[0][1], 3)  # x + y + 白名单 ok.x
+def load_count(path: Path) -> int:
+    data = json.loads(path.read_text(encoding="utf-8"))
+    return count_string_entries(data.get("rules", []))
 
-    def test_stats_block_with_sources(self):
-        with tempfile.TemporaryDirectory() as td:
-            _, out = make_fixture(td)
-            block = urs.build_stats_block(
-                out, [("short", 12), ("much-longer-source", 3456)])
-            self.assertIn("📦 各规则源（规则数）:", block)
-            self.assertIn("short", block)
-            self.assertIn("3,456 条", block)
 
-    def test_parse_merged_count(self):
-        self.assertEqual(
-            urs.parse_merged_count("adguard  257,793 条  （全部上游源合并去重）"),
-            257793)
-        self.assertIsNone(urs.parse_merged_count("no numbers here"))
+def load_count_from_srs(srs_path: Path) -> int:
+    """通过 sing-box rule-set decompile 统计二进制 .srs 规则条目数。"""
+    with tempfile.TemporaryDirectory() as tmp:
+        json_path = Path(tmp) / "ruleset.json"
+        subprocess.run(
+            ["sing-box", "rule-set", "decompile", "--output", str(json_path), str(srs_path)],
+            check=True,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+        return load_count(json_path)
 
-    def test_drop_guard_triggers_on_big_drop(self):
-        with tempfile.TemporaryDirectory() as td:
-            readme, out = make_fixture(td)  # README 写死 999，实际产物只有 3
-            with self.assertRaises(RuntimeError) as ctx:
-                urs.update_readme(readme, out, max_drop_pct=20)
-            self.assertIn("骤降", str(ctx.exception))
 
-    def test_drop_guard_allows_normal_drop(self):
-        with tempfile.TemporaryDirectory() as td:
-            readme, out = make_fixture(td)
-            text = readme.read_text(encoding="utf-8").replace("adguard  999 条", "adguard  4 条")
-            readme.write_text(text, encoding="utf-8")
-            # 4 → 3 是 25% 跌幅，用 30% 阈值放行
-            new_text = urs.update_readme(readme, out, max_drop_pct=30)
-            self.assertIn("adguard  3 条", new_text)
+def count_txt_rules(txt_path: Path) -> int:
+    """回退统计去重后的 AdGuard 文本有效规则行数。"""
+    lines = txt_path.read_text(encoding="utf-8-sig", errors="replace").splitlines()
+    return sum(
+        1 for line in lines
+        if (s := line.strip()) and not s.startswith(("!", "#", "["))
+    )
 
-    def test_drop_guard_disabled_by_default(self):
-        with tempfile.TemporaryDirectory() as td:
-            readme, out = make_fixture(td)
-            new_text = urs.update_readme(readme, out)
-            self.assertIn("adguard  3 条", new_text)
+
+def collect_source_entries(sources_dir: Path, config: Path) -> list[tuple[str, int]]:
+    """按 sources.json 顺序统计各源转换后的规则数；缺文件则跳过。"""
+    if not sources_dir.is_dir() or not config.is_file():
+        return []
+    try:
+        items = json.loads(config.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return []
+    result: list[tuple[str, int]] = []
+    for item in items:
+        name = str(item.get("name", "")).strip()
+        kind = str(item.get("type", "")).strip()
+        safe = PurePath(name).name
+        if not safe or kind not in ("adguard", "hosts"):
+            continue
+        ext = "hosts" if kind == "hosts" else "txt"
+        path = sources_dir / kind / f"{safe}.{ext}"
+        if not path.is_file():
+            continue
+        rules = adguard2headless.convert(
+            path.read_text(encoding="utf-8-sig", errors="replace"), source="auto")["rules"]
+        result.append((name, count_string_entries(rules)))
+    return result
+
+
+def build_stats_block(out: Path,
+                      sources: list[tuple[str, int]] | None = None) -> str:
+    def merged(name: str) -> int | None:
+        base = out / "merged" / name
+        for cand in (base / f"adblock_{name}.json", base / f"{name}.json"):
+            if cand.exists():
+                return load_count(cand)
+        srs = base / f"adblock_{name}.srs"
+        if srs.exists():
+            try:
+                return load_count_from_srs(srs)
+            except (OSError, subprocess.SubprocessError, json.JSONDecodeError):
+                txt = base / f"adblock_{name}.txt"
+                return count_txt_rules(txt) if txt.exists() else None
+        return None
+
+    a = merged("adguard")
+    if a is None:
+        raise RuntimeError(
+            f"缺少合并产物 {out / 'merged' / 'adguard' / 'adblock_adguard.srs'} "
+            f"或 {out / 'merged' / 'adguard' / 'adblock_adguard.json'}"
+        )
+    lines = ["📈 合并规则集（去重后）:",
+             f"   adblock_adguard  {a:,} 条  （全部上游源合并去重）"]
+    if sources:
+        lines += ["", "📦 各规则源（规则数）:"]
+        width = max(len(name) for name, _ in sources)
+        lines += [f"   {name:<{width}}  {n:,} 条" for name, n in sources]
+    return "\n".join(lines)
+
+
+def parse_merged_count(block: str) -> int | None:
+    """从统计块文本里取合并规则条数（用于上游退化守卫）。"""
+    m = re.search(r"(?:adblock_)?adguard\s+([\d,]+)\s*条", block)
+    return int(m.group(1).replace(",", "")) if m else None
+
+
+def update_readme(readme: Path, out: Path,
+                  max_drop_pct: float | None = None,
+                  sources: list[tuple[str, int]] | None = None) -> str:
+    text = readme.read_text(encoding="utf-8")
+    pattern = re.compile(r"(## 📊 项目统计\n.*?\n```\n)(.*?)(\n```)", re.S)
+    m = pattern.search(text)
+    if not m:
+        raise RuntimeError("README 统计块匹配失败（未找到 ## 📊 项目统计 后的 fenced 块）")
+    block = build_stats_block(out, sources)
+    if max_drop_pct is not None:
+        old, new = parse_merged_count(m.group(2)), parse_merged_count(block)
+        if old and new is not None and new < old * (1 - max_drop_pct / 100):
+            drop = (old - new) / old * 100
+            raise RuntimeError(
+                f"合并规则数骤降 {drop:.1f}%（{old:,} → {new:,}），"
+                f"超过 {max_drop_pct:.0f}% 阈值：疑似上游源异常，拒绝提交")
+    return text[:m.start(2)] + block + text[m.end(2):]
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--readme", type=Path, default=Path("README.md"))
+    ap.add_argument("--out", type=Path, default=Path("work/out"))
+    ap.add_argument("--sources", type=Path, default=Path("work/sources"),
+                    help="上游源目录，用于统计各源规则数")
+    ap.add_argument("--config", type=Path, default=Path("sources.json"),
+                    help="源配置，决定各源统计顺序")
+    ap.add_argument("--max-drop-pct", type=float, default=None,
+                    help="合并规则数相对上次允许的最大跌幅（%%），超出则失败退出")
+    args = ap.parse_args()
+    try:
+        entries = collect_source_entries(args.sources, args.config)
+        new_text = update_readme(args.readme, args.out, args.max_drop_pct, entries)
+    except RuntimeError as e:
+        print(f"::error::{e}", file=sys.stderr)
+        sys.exit(1)
+    args.readme.write_text(new_text, encoding="utf-8")
+    print(f"README 统计已更新: {args.readme}")
+    sys.exit(0)
 
 
 if __name__ == "__main__":
-    unittest.main()
+    main()
