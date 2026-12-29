@@ -1042671,12 +1042671,12 @@ analytics-*.aasaam.com
 @@||mini.eastday.com^$important
 @@||img.shouji.sogou.com^$important
 @@||jbzj.com^$important
-! Checksum: XKGW0WStSDpSYQkkmsQqUg
-! Diff-Path: ../patches/224_optimized/224_optimized-s-1798535448-3600.patch
+! Checksum: xoPKCV3c++12oc/hSN3tuA
+! Diff-Path: ../patches/224_optimized/224_optimized-s-1798542663-3600.patch
 ! Title: AdGuard Chinese filter (Optimized)
 ! Description: EasyList China + AdGuard Chinese filter. Filter list that specifically removes ads on websites in Chinese language.
-! Version: 2.1.72.23
-! TimeUpdated: 2026-12-29T09:09:28+00:00
+! Version: 2.1.72.24
+! TimeUpdated: 2026-12-29T11:08:48+00:00
 ! Expires: 12 hours (update frequency)
 ||qobbt.top^
 ||ghjyujgygjk.live^
@@ -1044847,6 +1044847,8 @@ newduba.cn###jq_youxi
 ||vhmrgc9ve.com^
 ||7tze4m2zx.com^
 ||v13hm902a.com^
+||n205l0wlt.com^
+||0f8zvjr1i.com^
 ||1ea6hxuvxo.com^
 ||graduation34.com^
 ||aiyangquans8.cn^
@@ -1361942,10 +1361944,10 @@ fqsousou.com,kengso.com#@#.user-share
 ||a8.zzz-land.com^
 ||zzzmxvoxooaat.site^
 [Adblock Plus 2.0]
-! Checksum: 4kfU38Vh4nQ2A3rZ5IfcSg
-! Version: 202612291121
+! Checksum: Pw4WdTA74QlL9le8xsbzeg
+! Version: 202612291202
 ! Title: Adblock Warning Removal List
-! Last modified: 29 Dec 2026 11:21 UTC
+! Last modified: 29 Dec 2026 12:02 UTC
 ! Expires: 1 days (update frequency)
 ! Homepage: https://github.com/easylist/antiadblockfilters
 ! Licence: https://easylist.to/pages/licence.html
@@ -1366824,10 +1366826,10 @@ m.babytree.com##script + a[class]
 ||zol.com.cn/cgimp/zc.js
 !----------------------------------The End------------------------------------!
 [Adblock Plus 2.0]
-! Checksum: jPGYhiBtvXaTEKVvJifeKA
-! Version: 202612291121
+! Checksum: ygUrmNd30wriLAEfl/kR4g
+! Version: 202612291202
 ! Title: EasyList
-! Last modified: 29 Dec 2026 11:21 UTC
+! Last modified: 29 Dec 2026 12:02 UTC
 ! Expires: 1 hours (update frequency)
 ! Homepage: https://easylist.to/
 ! Licence: https://easylist.to/pages/licence.html
@@ -1385178,6 +1385180,7 @@ browsershots.org#@#.advert_area
 ||alpjlqibxyerhb.com^
 ||alptakozrpuiz.space^
 ||alpyvupjggczt.space^
+||alqbdzbvdiroi.site^
 ||alqlthodgvvix.site^
 ||alqzmnvaxvzcu.website^
 ||alrlqhhhinp.com^
@@ -1389122,6 +1389125,7 @@ browsershots.org#@#.advert_area
 ||bzvxbpkdhrzxw.online^
 ||bzwaznckkouqx.site^
 ||bzwqkfuamelpb.online^
+||bzwxawidpqndx.site^
 ||bzxeeoikdaiaw.website^
 ||bzyjisbtalp.in^
 ||bzzbncgvnlplx.site^
@@ -1424576,6 +1424580,7 @@ browsershots.org#@#.advert_area
 ||udkjmuapwttdq.website^
 ||udknsbanxlrfh.site^
 ||udkpspfigtgez.site^
+||udlwwczdqwcfu.online^
 ||udmixzbnlymp.com^
 ||udmserve.net^
 ||udplgiotjursc.website^
@@ -1430504,6 +1430509,7 @@ browsershots.org#@#.advert_area
 ||yldxtcgvchrck.site^
 ||ylfnmfzbplwpg.online^
 ||ylfvirzuqtive.site^
+||ylgbtsvjvaqxm.site^
 ||ylgdgagginpkp.website^
 ||ylhqyebrgifgc.space^
 ||ylih6ftygq7.com^
@@ -1453803,11 +1453809,11 @@ gamcore.com##li.d-md-block > a[rel]
 @@://xhamster.$script,~third-party
 @@||milfzr.com^$generichide
 ! *** easylist:easylist_adult/adult_allowlist_popup.txt ***[Adblock Plus 1.1]
-! Version: 202612291122
+! Version: 202612291159
 ! Title: EasyPrivacy
-! Last modified: 29 Dec 2026 11:22 UTC
+! Last modified: 29 Dec 2026 11:59 UTC
 ! Expires: 4 days (update frequency)
-! Commit: c345b4558c20cd47d332484808b9db79f25c6405
+! Commit: 554b6cf44c65f9a333d5a6b3ae5ea3ff89fded0f
 ! *** easylist:template_header.txt ***
 ! 
 ! Please report any unblocked adverts or problems
@@ -1461057,10 +1461063,12 @@ omni.soundestlink.com$image
 ||carbongarden.net^
 ||carcheetah.com^
 ||carconqueror.com^
+||cardcolleague.com^
 ||cardcoyote.com^
 ||cardmanor.com^
 ||cardmethod.com^
 ||cardproducer.com^
+||cardscouting.com^
 ||carefuldolls.com^
 ||cargrasp.com^
 ||caringcast.com^
@@ -1461131,6 +1461139,7 @@ omni.soundestlink.com$image
 ||cinemafair.com^
 ||circascope.com^
 ||circlelevel.com^
+||cispromos.com^
 ||citizensactive.com^
 ||citydeal.net^
 ||clammychicken.com^
@@ -1511875,11 +1511884,11 @@ ekitan.com##+js(set, initHomesTracking, noopFunc)
 ! 
 @@|http://r.i.ua/s?*&p*&l$image,domain=swordmaster.org
 [Adblock Plus 2.0]
-! Version: 202612291133
+! Version: 202612291209
 ! Title: Fanboy's Annoyance List
-! Last modified: 29 Dec 2026 11:33 UTC
+! Last modified: 29 Dec 2026 12:09 UTC
 ! Expires: 4 days (update frequency)
-! Commit: f6fcda797327c9c057318c9e3af3b1cded76d985
+! Commit: 077eb6a45bba8afad5cfd6eb6160d9ea2376f2e2
 ! *** easylist:template_header.txt ***
 ! 
 ! Please report any unblocked adverts or problems
@@ -1866988,12 +1866997,12 @@ m.520boxtv.com##.logo_top
 |http://m.biquge.com.tw/style/style.js$s@function middle(){*function uc_foot(){*}@@
 |https://m.biqugexsw.com/js/common.js$s@eval(function(*});@@
 !x  ------------------------------------------ xiaoshuo TXT ADV ----------------------------------------------------[Adblock Plus]
-! Version: 202612290935
+! Version: 202612291209
 ! Title: oisd small
 ! Description: Block. Don't break.
 ! Syntax: Adblock Plus Filter List
-! Entries: 70895
-! Last modified: 2026-12-29T09:35:17+0000
+! Entries: 71030
+! Last modified: 2026-12-29T12:09:15+0000
 ! Expires: 1 hours
 ! License: https://github.com/sjhgvr/oisd/blob/main/LICENSE
 ! Maintainer: Stephan van Ruth
@@ -1867143,6 +1867152,7 @@ m.520boxtv.com##.logo_top
 ||0elq99i0w.com^
 ||0etmx4b4o.com^
 ||0f85bcb09c.97f477047f.com^
+||0f8zvjr1i.com^
 ||0fa43ea1de.com^
 ||0fae9be8f1.com^
 ||0fs3mb0hh7.com^
@@ -1868764,6 +1868774,7 @@ m.520boxtv.com##.logo_top
 ||53ed6897af.com^
 ||53f0bbe95a.com^
 ||53f905df69.com^
+||53uyovotlhyqmlz9.cfd^
 ||53vp8cooel2q7m7biv6bunkbzykciivtv.cfd^
 ||53y58p9v68otrl.cfd^
 ||53z8qvgw8894he7znoert74jn3v1t1flji1jhk.cfd^
@@ -1869459,6 +1869470,7 @@ m.520boxtv.com##.logo_top
 ||7tshsz6k1.com^
 ||7tt2bb1vz5549q.cyou^
 ||7tuixtbtwbrfu993reph.cfd^
+||7tze4m2zx.com^
 ||7u6h8.xyz^
 ||7u7jwonbf.com^
 ||7ue931y0gn.com^
@@ -1869903,6 +1869915,7 @@ m.520boxtv.com##.logo_top
 ||9s3g5vd8or.com^
 ||9s4l9nik.de^
 ||9sgckbc7e.com^
+||9skt5zqres.com^
 ||9soefyenw.com^
 ||9t5.me^
 ||9t9r2tkr9.com^
@@ -1870326,6 +1870339,7 @@ m.520boxtv.com##.logo_top
 ||ab.cnbanbao.com^
 ||ab.cumhot.org^
 ||ab.fapnado.xxx^
+||ab.hc23.com^
 ||ab.lesbianbliss.com^
 ||ab.pchat.com^
 ||ab.rule34.porn^
@@ -1871421,6 +1871435,7 @@ m.520boxtv.com##.logo_top
 ||adgrowthpro.com^
 ||adgrx.com^
 ||adguanggao.eee114.com^
+||adgwabodqfm.de^
 ||adhealers.com^
 ||adherebarrowdomesticated.com^
 ||adherepreserveshrimp.com^
@@ -1871781,6 +1871796,7 @@ m.520boxtv.com##.logo_top
 ||adrealclick.com^
 ||adreclaim.com^
 ||adrecreate.com^
+||adredqobrygok.site^
 ||adremedy.com^
 ||adrenalineanywaystaple.com^
 ||adrenalinemanipulativeact.com^
@@ -1871843,7 +1871859,6 @@ m.520boxtv.com##.logo_top
 ||ads-img-bak.xhscdn.com^
 ||ads-img-qc.xhscdn.com^
 ||ads-interfaces.sc-cdn.net^
-||ads-library.globo.com^
 ||ads-m.rustore.ru^
 ||ads-marketing-vivofs.vivo.com.cn^
 ||ads-media.gameforge.com^
@@ -1872002,7 +1872017,6 @@ m.520boxtv.com##.logo_top
 ||ads.gencgazete.net^
 ||ads.giaminhmedia.vn^
 ||ads.global-fashion-group.com^
-||ads.google.cn^
 ||ads.gosu.vn^
 ||ads.goyk.com^
 ||ads.gradfinder.com^
@@ -1872298,7 +1872312,6 @@ m.520boxtv.com##.logo_top
 ||adsee.jp^
 ||adseedtech.com^
 ||adsend.de^
-||adsense.google.cn^
 ||adsensecamp.com^
 ||adsensecustomsearchads.com^
 ||adserv.mobi^
@@ -1872865,6 +1872878,7 @@ m.520boxtv.com##.logo_top
 ||aestheticinsaneif.com^
 ||aestheticlawspebble.com^
 ||aesthetise.com^
+||aesujamhdvcvu.space^
 ||aet.spotify.com^
 ||aetvellt.net^
 ||aeuifgsbjnzpp.online^
@@ -1873537,6 +1873551,7 @@ m.520boxtv.com##.logo_top
 ||akvnwoxruo.in^
 ||akvosbllbxzkx.online^
 ||akwciuqgmrzcm.com^
+||akwgvdcvghofi.online^
 ||akxqidhfo.in^
 ||akxttaqmivp.in^
 ||akycldymoyxpd.online^
@@ -1873822,6 +1873837,7 @@ m.520boxtv.com##.logo_top
 ||alpjlqibxyerhb.com^
 ||alptakozrpuiz.space^
 ||alpyvupjggczt.space^
+||alqbdzbvdiroi.site^
 ||alqlthodgvvix.site^
 ||alqzmnvaxvzcu.website^
 ||alreadyingredient.com^
@@ -1874107,6 +1874123,7 @@ m.520boxtv.com##.logo_top
 ||amusingdevelopment.com^
 ||amusingdish.biz^
 ||amusinghump.com^
+||amusinglilac.org^
 ||amusingstablegills.com^
 ||amveojmbffpma.online^
 ||amwhssjnienlc.site^
@@ -1875692,6 +1875709,7 @@ m.520boxtv.com##.logo_top
 ||aofrrliqxrumq.site^
 ||aofvueyvhrv.com^
 ||aoicixdnneinb.online^
+||aoiqdcfinmckr.space^
 ||aoirlbhbhnacp.space^
 ||aojmwyxkvnwak.website^
 ||aokhxalifwmhm.site^
@@ -1876224,6 +1876242,7 @@ m.520boxtv.com##.logo_top
 ||areuxlnjiswdo.site^
 ||arffksfrxxwpm.online^
 ||argasidsha.cyou^
+||argelquartus.click^
 ||arglingpistole.com^
 ||argos.citruserve.com^
 ||argrowlitheor.com^
@@ -1876426,6 +1876445,7 @@ m.520boxtv.com##.logo_top
 ||asnjaopezmnao.online^
 ||asnlwihpumczi.website^
 ||aso1.net^
+||asocialsattiedevolve.cfd^
 ||asohiejixgvry.site^
 ||asokapygmoid.com^
 ||asopn.com^
@@ -1876824,6 +1876844,7 @@ m.520boxtv.com##.logo_top
 ||avkauywgzdxlx.online^
 ||avkmgwykmovxx.site^
 ||avkszbsmzamaj.site^
+||avllyqquuwiit.website^
 ||avmakravzqfvj.space^
 ||avmmsekplixsk.space^
 ||avmviiih.com^
@@ -1876954,6 +1876975,7 @@ m.520boxtv.com##.logo_top
 ||awwlihjur.in^
 ||awwzfykitvtbv.online^
 ||awympsijsqtew.website^
+||awzlqpoojoeqkq.com^
 ||awzpvorsyltel.website^
 ||ax.amnezia.org^
 ||ax.ifeng.com^
@@ -1877751,6 +1877773,7 @@ m.520boxtv.com##.logo_top
 ||bdjs.guangyuanol.cn^
 ||bdjs.uimg.cn^
 ||bdkscuti.com^
+||bdlog.tanx.com^
 ||bdm.911cha.com^
 ||bdm.ye-su.cn^
 ||bdmjs.xywy.com^
@@ -1878647,6 +1878670,7 @@ m.520boxtv.com##.logo_top
 ||blisterpompey.com^
 ||blistest.xyz^
 ||blizzdata.site^
+||bljisunafteks.website^
 ||bllsteringdates.net^
 ||blnfsdkskzqfh.site^
 ||bloatingexpectantretinal.com^
@@ -1879157,6 +1879181,7 @@ m.520boxtv.com##.logo_top
 ||bracdn.online^
 ||bracemascara.com^
 ||bracesstot.cfd^
+||brackedtonier.rest^
 ||bracketauthorizedportray.com^
 ||bradleyincorrect.com^
 ||brahmsswarm.cfd^
@@ -1879669,6 +1879694,7 @@ m.520boxtv.com##.logo_top
 ||buyt.in^
 ||buzbeckon.shop^
 ||buzkalepjvgni.site^
+||buztlbxjfppcc.website^
 ||buzukicharley.qpon^
 ||buzzard.donotresearch.net^
 ||buzzard.ficabo.com.au^
@@ -1879900,6 +1879926,7 @@ m.520boxtv.com##.logo_top
 ||bzvxbpkdhrzxw.online^
 ||bzwaznckkouqx.site^
 ||bzwqkfuamelpb.online^
+||bzwxawidpqndx.site^
 ||bzxeeoikdaiaw.website^
 ||bzxkfnsexolzbu.com^
 ||bzyjisbtalp.in^
@@ -1882904,6 +1882931,7 @@ m.520boxtv.com##.logo_top
 ||creafi-online-media.com^
 ||creaghtain.com^
 ||creambeetle.com^
+||creamedpresay.cfd^
 ||creamy-recover.com^
 ||creamymouth.com^
 ||creasereturndisplayed.com^
@@ -1882967,6 +1882995,7 @@ m.520boxtv.com##.logo_top
 ||crentexgate.com^
 ||crentgate.com^
 ||crenulablamers.rest^
+||creoleshedgy.cyou^
 ||crepeyfrogged.com^
 ||crepgate.com^
 ||creptdeservedprofanity.com^
@@ -1883527,6 +1883556,7 @@ m.520boxtv.com##.logo_top
 ||cyclonebamboo.com^
 ||cydmiagrgipxu.space^
 ||cyfrmlahj.com^
+||cyftrqjpzjpbb.space^
 ||cyfyxkqvqfvfm.space^
 ||cygalwwkhhimv.space^
 ||cygdnxyjmwdrl.online^
@@ -1883566,6 +1883596,7 @@ m.520boxtv.com##.logo_top
 ||cystalonychia.cyou^
 ||cytose.xyz^
 ||cyu6bl939o.com^
+||cyushvqqchgcl.space^
 ||cyutuwsoxyjju.online^
 ||cyxbmqbsncgll.site^
 ||cyxexdscsaphd.space^
@@ -1884081,6 +1884112,7 @@ m.520boxtv.com##.logo_top
 ||d1vy7td57198sq.cloudfront.net^
 ||d1w24oanovvxvg.cloudfront.net^
 ||d1w5452x8p71hs.cloudfront.net^
+||d1w62cjqn.com^
 ||d1w9uux77ifu8k.cloudfront.net^
 ||d1wbjksx0xxdn3.cloudfront.net^
 ||d1wc0ojltqk24g.cloudfront.net^
@@ -1885818,6 +1885850,7 @@ m.520boxtv.com##.logo_top
 ||devudorqmuvscn.com^
 ||dew9ckzjyt2gn.cloudfront.net^
 ||dewaxeyrir.cfd^
+||dewiapyzhggkk.site^
 ||dewrain.life^
 ||dewrain.site^
 ||dewrain.world^
@@ -1885948,6 +1885981,7 @@ m.520boxtv.com##.logo_top
 ||dheyitpmyheck.space^
 ||dhfqnadaychyz.space^
 ||dhfshdmuvezfhm.com^
+||dhgfgvhqdstji.space^
 ||dhgnzynmufgpc.site^
 ||dhgyq2twp.com^
 ||dhmjikiixeq.com^
@@ -1885965,6 +1885999,7 @@ m.520boxtv.com##.logo_top
 ||dhrgsibkmiwev.space^
 ||dhrhzii89gpwo.cloudfront.net^
 ||dhrjqllxdotrf.space^
+||dhrxpituxtsiu.online^
 ||dhupptmedfhss.site^
 ||dhvziqebhusgt.space^
 ||dhxbrqtpallzi.site^
@@ -1887500,6 +1887535,7 @@ m.520boxtv.com##.logo_top
 ||dukjinqup.in^
 ||dukltbnagegre.space^
 ||dukwznn0x.com^
+||dulcelykankie.com^
 ||duleonon.com^
 ||dullmilacredolmans.cyou^
 ||dulojet.com^
@@ -1887969,6 +1888005,7 @@ m.520boxtv.com##.logo_top
 ||e897lgevwo5h4iq.rest^
 ||e89d45b16370ee7e43daeaf6ce8d9547.com^
 ||e8gwhwefgi187h.rest^
+||e8m9h36pf1ey3rvcvqziq.rest^
 ||e8ys.com^
 ||e903e79e51.5c384e999a.com^
 ||e90m7tos2.com^
@@ -1888184,6 +1888221,7 @@ m.520boxtv.com##.logo_top
 ||echingcoking.cyou^
 ||ecibozbmucror.space^
 ||ecircle-ag.com^
+||ecjhcywutefkn.site^
 ||ecjhgxpqqpuzu.website^
 ||ecjrzisfqedcu.space^
 ||eckesutzwko.com^
@@ -1888264,6 +1888302,7 @@ m.520boxtv.com##.logo_top
 ||editingdispar.cyou^
 ||edition25.com^
 ||ediva.gr^
+||edivcmjhfjpvp.site^
 ||edjbpudsjptpi.website^
 ||edkuizazseeex.site^
 ||edlilu.com^
@@ -1888463,6 +1888502,7 @@ m.520boxtv.com##.logo_top
 ||egpdbp6e.de^
 ||egpmuekhlkhob.site^
 ||egqoauumfluxbf.com^
+||egqojoichvytu.space^
 ||egqybhcocdzzy.site^
 ||egret.chankaryik.com^
 ||egret.hairproject.ch^
@@ -1888804,7 +1888844,6 @@ m.520boxtv.com##.logo_top
 ||ember-cf-netlify.cdn-x.net^
 ||ember-static.xyz^
 ||embercascademaple.com^
-||embi-media.com^
 ||emblemexceptionscorer.com^
 ||embodygoonrip.com^
 ||embofjpks.com^
@@ -1889500,6 +1889539,7 @@ m.520boxtv.com##.logo_top
 ||evaluationgrievedaudacity.com^
 ||evanescentedge.com^
 ||evasiuywadnox.space^
+||evatvzddhevko.online^
 ||evcicfdxqjncw.online^
 ||evcvjikcfwqesx.com^
 ||eveabberantprovide.com^
@@ -1889782,6 +1889822,7 @@ m.520boxtv.com##.logo_top
 ||ewykdrcicvpob.online^
 ||ewyncbrhvnpnq.site^
 ||ex-adreq-asia.vivoglobal.com^
+||ex.m.jd.com^
 ||ex7ql1xjyfhmp6wk7klkv1tot6.cyou^
 ||ex8.lostporntube.com^
 ||ex8lmewi3zwnocm8f.7uoy53qf1wchjfh2cqe.cyou^
@@ -1890354,6 +1890395,7 @@ m.520boxtv.com##.logo_top
 ||fawb62hh9.com^
 ||fawgsjeeidnjp.space^
 ||faxbjitxubmro.space^
+||faxinggeeks.rest^
 ||faxopdow.in^
 ||fayingperine.rest^
 ||fayvoyxkeeglf.website^
@@ -1890711,6 +1890753,7 @@ m.520boxtv.com##.logo_top
 ||fgxxdehrmyrro.online^
 ||fgyhvzvoxlyvs.space^
 ||fgzczmbjzeqfi.space^
+||fgzqwaepnggqj.website^
 ||fh-dxy.com^
 ||fh-wgt.com^
 ||fh0og4jhs0.com^
@@ -1891034,6 +1891077,7 @@ m.520boxtv.com##.logo_top
 ||fitrvgqe.com^
 ||fittitfucose.com^
 ||fitzgvqpuizzk.space^
+||fivcpedanpvmr.space^
 ||fivecdm.com^
 ||fivstoinoedtu.online^
 ||fivvdbnotgndfg.com^
@@ -1891072,6 +1891116,7 @@ m.520boxtv.com##.logo_top
 ||fjsmzymmzjyck.online^
 ||fjtpqjyqhmepm.online^
 ||fjtvobmsspten.online^
+||fjvhwuttkphdj.site^
 ||fjwdygativowy.space^
 ||fjxpbtejnqvlr.site^
 ||fjypjaujkuwkd.space^
@@ -1891104,6 +1891149,7 @@ m.520boxtv.com##.logo_top
 ||fkohxtufsvffz.online^
 ||fkpfgfjmbtacq.space^
 ||fkpukywshsnob.space^
+||fkpyzrwoeveqe.online^
 ||fkqfsenwhfhge.online^
 ||fkqklnhkzmkmz.site^
 ||fkrkkmxsqeb5bj9r.s3.amazonaws.com^
@@ -1891583,6 +1891629,7 @@ m.520boxtv.com##.logo_top
 ||fpooraaqmxbnc.space^
 ||fposfzmqexyzw.online^
 ||fpozepoxngmmn.site^
+||fpqaaktkssgst.site^
 ||fpqdhexikoire.online^
 ||fpqguhajcermv.website^
 ||fpqvfrdcnoxah.online^
@@ -1891635,6 +1891682,7 @@ m.520boxtv.com##.logo_top
 ||fqtnrtpqlks.com^
 ||fqtvrcurgrstr.online^
 ||fqtwpycdftycd.website^
+||fqukbeoqmtxrk.site^
 ||fqunwatxsrhbs.space^
 ||fqvwalkffipfi.site^
 ||fqwv7k7ex.com^
@@ -1891824,6 +1891872,7 @@ m.520boxtv.com##.logo_top
 ||fservr.com^
 ||fsfptzxqdvvnze.com^
 ||fsfxzllaw.com^
+||fsgduyxgqiiwz.site^
 ||fsjftgqefefds.online^
 ||fskamdkxhobeu.site^
 ||fsknvrmtznthn.online^
@@ -1892090,6 +1892139,7 @@ m.520boxtv.com##.logo_top
 ||fwvduofolpzzj.site^
 ||fwvniroflozwd.website^
 ||fwvonuigotkft.space^
+||fwvwikashzkyc.space^
 ||fwvzx907rr.com^
 ||fwwuqayxtvoii.site^
 ||fwwznzzkzzhwo.website^
@@ -1892474,6 +1892524,7 @@ m.520boxtv.com##.logo_top
 ||gavnuifk.xyz^
 ||gavvbpldinaht.space^
 ||gawcqjycltumz.space^
+||gawwqspdzlzpy.online^
 ||gaxkyokrghyts.online^
 ||gaxyssprvcejy.site^
 ||gaxzzsjvrwidx.space^
@@ -1892881,6 +1892932,7 @@ m.520boxtv.com##.logo_top
 ||ggcode.2345.com^
 ||ggdlpmelvpfd.com^
 ||ggdm1.nhaidu.net^
+||ggfcviosasanl.space^
 ||ggfpasvmhfxyb.website^
 ||gggblvs.com^
 ||gggcqwrzmfcnw.site^
@@ -1893358,6 +1893410,7 @@ m.520boxtv.com##.logo_top
 ||gnlmaqgvmwbkk.space^
 ||gnmqgcrrs.com^
 ||gnmwgrnyprdhs.website^
+||gnomespoxing.com^
 ||gnowknhepfxie.website^
 ||gnpqqrcdkzefx.website^
 ||gnptpnwqvpiw.com^
@@ -1893724,6 +1893777,7 @@ m.520boxtv.com##.logo_top
 ||gqot4qlr9.com^
 ||gqpamwkausytn.online^
 ||gqpphcywxrnji.website^
+||gqpwowtfpebho.website^
 ||gqrvjbpmobsvi.online^
 ||gqtdckecwvjym.site^
 ||gqtvkxhycjthdx.com^
@@ -1893788,6 +1893842,7 @@ m.520boxtv.com##.logo_top
 ||gratefulfinch.com^
 ||gratefulhill.biz^
 ||gratefulmeadow.info^
+||gratefulpencil.com^
 ||grateimperial.com^
 ||gratiasuther.click^
 ||grauptogaimp.net^
@@ -1893987,7 +1894042,9 @@ m.520boxtv.com##.logo_top
 ||gtbdhr.com^
 ||gtbihltbcdngv.online^
 ||gtboyumajcson.online^
+||gtbynuulpbbjz.website^
 ||gtcsuqgbseydn.online^
+||gtdrclzlxxnup.website^
 ||gtdwcttwvpxdn.online^
 ||gtehallavgcon.online^
 ||gtfctvvjgdiep.space^
@@ -1893999,6 +1894056,7 @@ m.520boxtv.com##.logo_top
 ||gtjpbvbdqwnlp.site^
 ||gtkgxcfx5f.com^
 ||gtlmblpvpirgj.site^
+||gtlxizjeydcaq.space^
 ||gtm-cloud-run.mixcloud.com^
 ||gtm-server-prod-265825507479.asia-south2.run.app^
 ||gtm-server.healthline.com^
@@ -1894285,6 +1894343,7 @@ m.520boxtv.com##.logo_top
 ||gxordgtvjr.com^
 ||gxowuybbwgfjv.site^
 ||gxozdwttsqtqp.website^
+||gxpeefltgzgcj.online^
 ||gxpxmamikdcdq.space^
 ||gxqdydeanhxmb.site^
 ||gxrzabyhreybz.online^
@@ -1894394,6 +1894453,7 @@ m.520boxtv.com##.logo_top
 ||h27aq0mc6.com^
 ||h2bw8mf933ikjzquoruig.cfd^
 ||h2m1op6zw.com^
+||h2qusyzac3.com^
 ||h2tcbox.baidu.com^
 ||h32rbpk7ne.com^
 ||h353.ncadvertiser.com^
@@ -1894581,6 +1894641,7 @@ m.520boxtv.com##.logo_top
 ||harmfulnow.com^
 ||harmless-prior.pro^
 ||harmlesstranquilizer.com^
+||harnpannymphal.com^
 ||harpistshivery.cyou^
 ||harqfvbcnfpdb.site^
 ||harrenmedia.com^
@@ -1895309,6 +1895370,7 @@ m.520boxtv.com##.logo_top
 ||hjzfncxfojt.com^
 ||hkai.io^
 ||hkaixrkwqwubw.website^
+||hkaxobyaktrph.site^
 ||hkcreusidccff.online^
 ||hkejgyfqukiev.space^
 ||hkeyounqiaowh.space^
@@ -1895480,6 +1895542,7 @@ m.520boxtv.com##.logo_top
 ||hoebchzyhnrqy.space^
 ||hoeinstitutionbye.com^
 ||hoeishbniy.icu^
+||hoeishbniy.top^
 ||hoerenjs.b-cdn.net^
 ||hoffmannwelpen.de^
 ||hoffpsrrqcymm.site^
@@ -1895496,6 +1895559,7 @@ m.520boxtv.com##.logo_top
 ||hoichcxxdgkit.site^
 ||hoickpinyons.com^
 ||hoilrmnpsnqds.online^
+||hojluurdzlbqg.space^
 ||hokangreys.com^
 ||hokerhawses.com^
 ||hokmlnzfftxvg.space^
@@ -1895848,6 +1895912,7 @@ m.520boxtv.com##.logo_top
 ||htfaxfwqywzfdo.com^
 ||htgbrsojxwczw.space^
 ||htgdeynqbsdpf.site^
+||hthhcxlxlsigi.online^
 ||htigdigmhtbtq.site^
 ||htintbxouyagj.space^
 ||htintpa.tech^
@@ -1895926,6 +1895991,7 @@ m.520boxtv.com##.logo_top
 ||huknrghrqtgza.space^
 ||hukpartrlunyg.website^
 ||hulftirrehw.in^
+||hulxvruvkwcvu.site^
 ||humble-gap.com^
 ||humbleoven.pro^
 ||humbleparticular.com^
@@ -1896212,7 +1896278,6 @@ m.520boxtv.com##.logo_top
 ||i-clicks.net^
 ||i-reklama.sk^
 ||i-vengo.com^
-||i.53uyovotlhyqmlz9.cfd^
 ||i.bigin.io^
 ||i.compendium.com^
 ||i.devhelm.io^
@@ -1896730,6 +1896795,7 @@ m.520boxtv.com##.logo_top
 ||iisffduwhphnw.online^
 ||iisipjvxdughv.site^
 ||iislpjvztjpws.website^
+||iitswjjwxtpte.space^
 ||iiudqzonbgwtd.site^
 ||iiuzelzusndqi.website^
 ||iivamyxafrbjk.site^
@@ -1896862,6 +1896928,7 @@ m.520boxtv.com##.logo_top
 ||iloptrex.com^
 ||ilovego.org^
 ||ilovemobi.com^
+||ilpjvskuguizc.space^
 ||ilpnnxbdeajcp.space^
 ||ilpuojxvpvjkr.space^
 ||ilrkcyoqtybaf.website^
@@ -1896885,6 +1896952,7 @@ m.520boxtv.com##.logo_top
 ||ilyonanalytics.herokuapp.com^
 ||ilzdhlbybbztu.online^
 ||ilzualntjfjjd.online^
+||im-x.jd.com^
 ||im25r8olb.com^
 ||image-ad.sm.cn^
 ||image.sector.sk^
@@ -1897538,6 +1897606,7 @@ m.520boxtv.com##.logo_top
 ||ioiyenusljpgq.site^
 ||iojjftavenuzl.space^
 ||iojpwiynonzxj.online^
+||ioksrrqmxfpnr.online^
 ||iom7zehwzmq7rvzfz.cyou^
 ||iomaduexiqtho.space^
 ||ioniloyaler.cyou^
@@ -1897658,6 +1897727,7 @@ m.520boxtv.com##.logo_top
 ||iqtciwzrhupih.site^
 ||iqtest365.online^
 ||iquafmthmludb.website^
+||iqupakqypijgk.space^
 ||iquvwcjntyfiw.site^
 ||iqwkkpchugfbk.space^
 ||iqxmdmynywhjn.online^
@@ -1897684,6 +1897754,7 @@ m.520boxtv.com##.logo_top
 ||irhngzxlaxjrs.space^
 ||irhqvzwgldygv.space^
 ||irhzhtcyxozti.online^
+||iridalbidri.cyou^
 ||irisrainstorm.com^
 ||irjohtzaorjdd.site^
 ||irjvsxkxfqzkl.online^
@@ -1898006,6 +1898077,7 @@ m.520boxtv.com##.logo_top
 ||ixmmlinyririp.space^
 ||ixngbsrdqavgp.space^
 ||ixnp.com^
+||ixodeslentisk.com^
 ||ixodianstridor.rest^
 ||ixorituyaubcu.site^
 ||ixrkpkhdiwtej.website^
@@ -1898163,6 +1898235,7 @@ m.520boxtv.com##.logo_top
 ||jabamluepvebg.space^
 ||jabaznhkal.in^
 ||jabgbmoddpmjp.site^
+||jabotssenates.click^
 ||jachtsingey.cfd^
 ||jackal.jakerunzer.com^
 ||jackal.thetie.io^
@@ -1899009,6 +1899082,7 @@ m.520boxtv.com##.logo_top
 ||jpnj.hotpornfile.org^
 ||jpnnvhdityxha.online^
 ||jpnnzvxtengxe.online^
+||jpnpzsqwomjei.site^
 ||jpoqotqyjhqqz.space^
 ||jppvokqyuzemm.space^
 ||jpqgntjhqguns.online^
@@ -1899169,6 +1899243,7 @@ m.520boxtv.com##.logo_top
 ||js.sosista.com^
 ||js.stroeermediabrands.de^
 ||js.syosetu.top^
+||js.theads.io^
 ||js.users.51.la^
 ||js.verisoul.ai^
 ||js.xemkqxs.com^
@@ -1899297,6 +1899372,7 @@ m.520boxtv.com##.logo_top
 ||juausnanolbbs.space^
 ||juaxcicletaas.online^
 ||jubaaa.com^
+||jubarbclaroes.cyou^
 ||jubbie.de^
 ||jubilantsignal.com^
 ||jubileebread.com^
@@ -1900370,6 +1900446,7 @@ m.520boxtv.com##.logo_top
 ||kmrthodcvbrap.online^
 ||kms-tool.com^
 ||kmslxfhqhyirt.online^
+||kmtznkpuwmxcn.space^
 ||kmu2rpywcbovz3el7c6zvo.cyou^
 ||kmurwyixudezb.space^
 ||kmvabofmwqkbs.online^
@@ -1901033,6 +1901110,7 @@ m.520boxtv.com##.logo_top
 ||l7n5uc7at.com^
 ||l7vbcj59r8ztxe.cfd^
 ||l7xk21bftn2imgt.rest^
+||l83ag8vxw.com^
 ||l855he4291rkrngfp63ul.cfd^
 ||l8eotq2v5olokb7tcgc8h38i1.cyou^
 ||l8opsdgim.com^
@@ -1901721,6 +1901799,7 @@ m.520boxtv.com##.logo_top
 ||lienishonwqtd.com^
 ||liepotikons.com^
 ||liepottensify.com^
+||liernefaut.cfd^
 ||lieutenantvealelongated.com^
 ||lieyerrxyaxfl.online^
 ||lifapdowgxnpu.online^
@@ -1901967,6 +1902046,7 @@ m.520boxtv.com##.logo_top
 ||ljbpalqzirfba.site^
 ||ljbqfyfrafzla.space^
 ||ljcokxyweiqjc.site^
+||ljdeqyapvotjo.online^
 ||ljeczfbxwvthy.space^
 ||ljgrwaoput.com^
 ||ljhwxaqcvdbae.site^
@@ -1902172,6 +1902252,7 @@ m.520boxtv.com##.logo_top
 ||lngbqjutikehs.online^
 ||lngbsubepzkzj.space^
 ||lniuaurnyvixo.online^
+||lnjexxhmgpuvs.online^
 ||lnkrdr.com^
 ||lnkuotrldxswm.website^
 ||lnkx.one^
@@ -1902853,6 +1902934,7 @@ m.520boxtv.com##.logo_top
 ||lpmugcevks.com^
 ||lpniqpvcdejmx.online^
 ||lpnotaeyoemsl.website^
+||lpppuezvgtzjc.website^
 ||lpsbjtfetntvc.site^
 ||lptinpbpkmbfw.space^
 ||lptrck.com^
@@ -1903116,6 +1903198,7 @@ m.520boxtv.com##.logo_top
 ||lvizjwwjbnhuh.space^
 ||lvjczzaojopzc.website^
 ||lvjquuyugqirb.space^
+||lvjsrvudietgi.website^
 ||lvkpsjfwcxndl.space^
 ||lvksiviwpenew.website^
 ||lvkwz.com^
@@ -1907619,6 +1907702,7 @@ m.520boxtv.com##.logo_top
 ||msadsscale.azureedge.net^
 ||msadsscale.microsoft.com^
 ||msbeibaadcyaj.space^
+||msclqlpexeoll.space^
 ||mscorkmjoxgwu.site^
 ||msdoj.com^
 ||msfevrhvdychf.online^
@@ -1907895,6 +1907979,7 @@ m.520boxtv.com##.logo_top
 ||mwhjmncborxmg.website^
 ||mwiocaumywnwx.online^
 ||mwiynfejuiwyv.space^
+||mwjfofhgckgrg.online^
 ||mwjm.ejro4hzkmjcw1zj9p.cfd^
 ||mwjnirzamspps.space^
 ||mwkljcqfgyvmw.site^
@@ -1907909,6 +1907994,7 @@ m.520boxtv.com##.logo_top
 ||mwqxkshueflnl.site^
 ||mwrgi.com^
 ||mwrutgwpxcbny.online^
+||mwrylcrbnkufa.online^
 ||mwsgvnkhfrlah.space^
 ||mwtdotruxawsd.online^
 ||mwtivnzwynray.online^
@@ -1908016,6 +1908102,7 @@ m.520boxtv.com##.logo_top
 ||myijptgjyj.com^
 ||myiqvn5w3.com^
 ||myiyufaoudldo.site^
+||myjdpybavsnkc.online^
 ||myjuvyxcbrmrd.space^
 ||mykydlznkanfk.online^
 ||mylot.com^
@@ -1908078,6 +1908165,7 @@ m.520boxtv.com##.logo_top
 ||mywb.fr^
 ||mywondertrip.com^
 ||mywovcjadrtcb.online^
+||myxymnsqfgrql.online^
 ||myxzlowmrjldr.space^
 ||myyilufa888.com^
 ||myyqzpaipkkox.site^
@@ -1908147,6 +1908235,7 @@ m.520boxtv.com##.logo_top
 ||n1medeghini.eu^
 ||n1nnwoo665q5r982xh2.cfd^
 ||n1yy6blznk.com^
+||n205l0wlt.com^
 ||n25oieie5rxghc.cfd^
 ||n28l271p44.ognm11myjjy1th1lkc4hq.cyou^
 ||n2bqyqg5u3.com^
@@ -1908511,11 +1908600,11 @@ m.520boxtv.com##.logo_top
 ||nekgbv.com^
 ||nekhmopozrlzp.site^
 ||nekochat.cloud^
-||nekostream.site^
 ||neladyhe.com^
 ||nellbeakerconsistency.com^
 ||nelo2-col.navercorp.com^
 ||nelp-defender.pro^
+||nelsyndemwbye.online^
 ||nelvoroq.com^
 ||nemansnlssphf.website^
 ||nemeaowmeffis.online^
@@ -1908768,6 +1908857,7 @@ m.520boxtv.com##.logo_top
 ||nhafkftmhiyiz.site^
 ||nhatsadwafljs.site^
 ||nhbavbqogc.com^
+||nhbwhhjdbkgzm.space^
 ||nhczsqgzpvejk.com^
 ||nhfkuabmtisjt.online^
 ||nhgeedbrhdgxe.website^
@@ -1908996,6 +1909086,7 @@ m.520boxtv.com##.logo_top
 ||nl.zatube.com^
 ||nl16p3kr.hl1tnvwhkho4cyoex52.cyou^
 ||nlameooxndxly.online^
+||nlaopltnqtmqu.online^
 ||nlaowfjuxrlcs.site^
 ||nlarqgyehwhbl.site^
 ||nlbb3dvqh.com^
@@ -1909229,6 +1909320,7 @@ m.520boxtv.com##.logo_top
 ||nosemorgue.com^
 ||nosfgxwiruacm.site^
 ||nostrilswallpaper.com^
+||nostrumsnoozy.rest^
 ||noswgsfpprsyh.online^
 ||notabl8.com^
 ||notableapple.com^
@@ -1909397,6 +1909489,7 @@ m.520boxtv.com##.logo_top
 ||nqvpvohgnfjie.online^
 ||nqvvj51j21fe8g7ciq.cfd^
 ||nqwmppsbexkjv.space^
+||nqxfbusbvzgzi.space^
 ||nqynkyprrdjei.website^
 ||nqynsbhjfjcbj.space^
 ||nqyvanxrvjfng.website^
@@ -1909446,6 +1909539,7 @@ m.520boxtv.com##.logo_top
 ||nryonnolkjfy.in^
 ||nryrdmggbqsql.site^
 ||nrywfw6ikuvy8w.cyou^
+||nrzryhlaqmkjuu.com^
 ||nrzufrlalmvak.site^
 ||ns.rvmkitt.com^
 ||ns1.thetbull.com^
@@ -1909640,6 +1909734,7 @@ m.520boxtv.com##.logo_top
 ||nvjk.faptor.com^
 ||nvjqm.com^
 ||nvlteojdxnwmp.online^
+||nvmbpzfgjycho.online^
 ||nvmkozixnjkwg.website^
 ||nvmrtixasylwt.online^
 ||nvobrvcxjhcbm.online^
@@ -1910090,6 +1910185,7 @@ m.520boxtv.com##.logo_top
 ||ocozoavciawbl.online^
 ||ocpnroag.com^
 ||ocpolgam.com^
+||ocpwcyaxdc.de^
 ||ocpwlmqdpkdnn.site^
 ||ocqmbcwysestl.website^
 ||ocqywlcwfwypz.online^
@@ -1910305,6 +1910401,7 @@ m.520boxtv.com##.logo_top
 ||ofrstjhhkbfsk.space^
 ||oftheownouncillo.com^
 ||oftlwkbgxibrg.online^
+||oftlydirdsoftas.cfd^
 ||oftmnsrnhkmtu.site^
 ||oftoggsfu.in^
 ||oftwxfnfhfjdy.site^
@@ -1910784,6 +1910881,7 @@ m.520boxtv.com##.logo_top
 ||onfeed.ru^
 ||onfluencer.net^
 ||ongaromusket.com^
+||onhtkifkzzzln.website^
 ||oniqjeyyebgmv.online^
 ||oniryidjetapo.online^
 ||onjhecwdboxld.online^
@@ -1911082,7 +1911180,6 @@ m.520boxtv.com##.logo_top
 ||orangeapproach.com^
 ||orangear.com^
 ||orangeprepenseprepensefalse.com^
-||orangutan.equaliteam.com^
 ||orangutan.renovare.org^
 ||oratorbelievinginvention.com^
 ||oraxpucqdpacj.site^
@@ -1911191,6 +1911288,7 @@ m.520boxtv.com##.logo_top
 ||osawypgombkcb.space^
 ||osazlpwnrdxaa.space^
 ||osbhitftyhu.in^
+||osbqfdlgvpajf.space^
 ||oscnodelaggin.rest^
 ||oscseiyqeaafd.website^
 ||osddcgpuassmt.online^
@@ -1911774,6 +1911872,7 @@ m.520boxtv.com##.logo_top
 ||p6jz26hyq9m6wr466w4961.cfd^
 ||p6kw8oizo.com^
 ||p6n0g0ia.xyz^
+||p6p5ux6ki.com^
 ||p6q6qpze3f.com^
 ||p6umbefr9cvmuzv2f59jhxilm2mnolrwh7t8gu.cfd^
 ||p6w5tqi4.rhqjre576jfjl1.cyou^
@@ -1911964,6 +1912063,7 @@ m.520boxtv.com##.logo_top
 ||papereruption.com^
 ||papermonthlyalright.com^
 ||papi.look.360.cn^
+||papillalicitoxheart.cyou^
 ||papkexvye.com^
 ||papmeatidigbo.com^
 ||papoto.com^
@@ -1913347,6 +1913447,7 @@ m.520boxtv.com##.logo_top
 ||plklgqedwlhfn.space^
 ||plkvmvifhdyzo.online^
 ||pllah.com^
+||pllpbtfmmclul.website^
 ||pllraqtbaonaa7uia9ddcveggfooia1xyz.com^
 ||pllsadrp.net^
 ||pllszgutzufcn.online^
@@ -1913816,6 +1913917,7 @@ m.520boxtv.com##.logo_top
 ||ppdzrzm5z7.com^
 ||ppedzeazco.in^
 ||ppeqetzfaepfc.space^
+||ppfytjtauvhba.website^
 ||pph3iku3f7injll.cyou^
 ||pphieftkuwccw.site^
 ||ppidyzfzhhthj.space^
@@ -1914583,6 +1914685,7 @@ m.520boxtv.com##.logo_top
 ||pufted.com^
 ||pugbozkfpaoqh.online^
 ||pugmarktagua.com^
+||pugreedrachma.click^
 ||puhjbhhnuofgo.site^
 ||puhtml.com^
 ||puhyjyf.com^
@@ -1915195,6 +1915298,7 @@ m.520boxtv.com##.logo_top
 ||qdmwrrtpfokna.online^
 ||qdnpv.fapnow.xxx^
 ||qdougjzllrxyv.site^
+||qdpbaxtfciyfm.website^
 ||qdpwywwuatvno.site^
 ||qdpyytqowlroy.online^
 ||qdqf7syrx0.com^
@@ -1915802,6 +1915906,7 @@ m.520boxtv.com##.logo_top
 ||quackupsilon.com^
 ||quaekfasqtqpty.com^
 ||quagdcisczfvh.space^
+||quagglehowling.rest^
 ||quagzglcqhcro.site^
 ||quahowever.com^
 ||quail.trueglowbylaura.com^
@@ -1916055,6 +1916160,7 @@ m.520boxtv.com##.logo_top
 ||qyaozxmpwocqb.online^
 ||qyatbxovmbznu.website^
 ||qybratedbxyac.online^
+||qycrmomjfzjhv.site^
 ||qyeavpkdevzzc.site^
 ||qyexjolwpv6wvgbet5wp.cfd^
 ||qyfkhibpaggzg.space^
@@ -1916423,6 +1916529,7 @@ m.520boxtv.com##.logo_top
 ||ravenousamuse.com^
 ||ravenrainbow.com^
 ||ravenwaterfall.com^
+||raversfilate.rest^
 ||ravktufmpgula.site^
 ||ravpuhafowuwn.space^
 ||raw-co.com^
@@ -1916472,6 +1916579,7 @@ m.520boxtv.com##.logo_top
 ||rbone.link^
 ||rbpark1.website^
 ||rbpksavddouil.store^
+||rbpudasmhccdy.site^
 ||rbqcg6g.de^
 ||rbqlocmewza.com^
 ||rbru3ubey.com^
@@ -1916607,6 +1916715,7 @@ m.520boxtv.com##.logo_top
 ||realbig.online^
 ||realclick.vn^
 ||realclix.com^
+||realcontent.fprime.at^
 ||realistic-association.com^
 ||realizationnewestfangs.com^
 ||realizebutterflyfarfetched.com^
@@ -1916706,6 +1916815,7 @@ m.520boxtv.com##.logo_top
 ||recoupsamakebe.com^
 ||recoverbrawlverbal.com^
 ||recrampwiped.com^
+||recrankupshove.com^
 ||recreateoption.com^
 ||recreationducked.com^
 ||recreativ.ru^
@@ -1917424,6 +1917534,7 @@ m.520boxtv.com##.logo_top
 ||rilnkygbfbvru.site^
 ||rimeethoxyl.com^
 ||rimerytouareg.click^
+||rimogwkziteso.online^
 ||rimpikusso.rest^
 ||rinceauendark.com^
 ||rindespect.click^
@@ -1917547,6 +1917658,7 @@ m.520boxtv.com##.logo_top
 ||rkvmdajrdmfec.online^
 ||rkxlzqzzitqju.site^
 ||rkxxodqzdgremy.com^
+||rkzdlunaeewtq.online^
 ||rl4bnl49m3ky7qhgtyyl8lju9r1om9w.cfd^
 ||rl6b3zvtsk.com^
 ||rl8yj74pr.com^
@@ -1919203,6 +1919315,7 @@ m.520boxtv.com##.logo_top
 ||sbbtezmrgdafw.online^
 ||sbcevpodyiqis.space^
 ||sbddnhvoxvilt.space^
+||sbdsfdnzoqexa.site^
 ||sbeacon.sina.com.cn^
 ||sbermarketing.ru^
 ||sbfalhfrcwptz.site^
@@ -1919999,6 +1920112,7 @@ m.520boxtv.com##.logo_top
 ||sgxbfuzwvflqf.space^
 ||sgxyzlbwstupj.website^
 ||sh.apigw.tencentcs.com^
+||sh.jd.com^
 ||shabby-original.pro^
 ||shackapple.com^
 ||shackfillingcommittee.com^
@@ -1920794,6 +1920908,7 @@ m.520boxtv.com##.logo_top
 ||snoopysoftware.com^
 ||snorkelzutugil.com^
 ||snortedbingo.com^
+||snoufgbavcepf.online^
 ||snout.yourdigitalanalyst.com^
 ||snowdahlia.pro^
 ||snowflake.qq.com^
@@ -1921021,6 +1921136,7 @@ m.520boxtv.com##.logo_top
 ||soycdn.lol^
 ||soyconfer.com^
 ||soylrpvbnwrua.website^
+||sozbfnmsjeeli.site^
 ||sozlsiexijubh.website^
 ||sozzyvpsg.com^
 ||sp-mms.weather.com^
@@ -1921522,6 +1921638,7 @@ m.520boxtv.com##.logo_top
 ||srxapahdausas.space^
 ||srycudtrohuc.in^
 ||srydpfeufugyr.website^
+||srzobnsjuzpjf.site^
 ||srzryqyfetuky.website^
 ||srzwbetxwdkpt.online^
 ||ss.azuremagazine.com^
@@ -1924934,6 +1925051,7 @@ m.520boxtv.com##.logo_top
 ||tcpcharms.com^
 ||tcpglvrgiaezc.website^
 ||tcpqpwuedappll.com^
+||tcrispcefqwqo.site^
 ||tcrqjegxctbbe.space^
 ||tcsqcikxilqfq.site^
 ||tcsqvqblsbsbl.online^
@@ -1925236,6 +1925354,7 @@ m.520boxtv.com##.logo_top
 ||tgel2ebtx.ru^
 ||tggng.suitable.de^
 ||tggtudrdytkps.site^
+||tggyzugklub.com^
 ||tgigyxgmpd.com^
 ||tgldaqlqeltbt.site^
 ||tgmbxplmlsclp.space^
@@ -1926475,6 +1926594,7 @@ m.520boxtv.com##.logo_top
 ||tqlqpxzywbomi.online^
 ||tqoktissnsrqqf.com^
 ||tqqavzfshkdsh.website^
+||tqqbxrbhceoqz.website^
 ||tqqixldkdkcvi.site^
 ||tqrmlgjertjht.online^
 ||tqswwgfjomczh.space^
@@ -1928188,6 +1928308,7 @@ m.520boxtv.com##.logo_top
 ||uaiyuaosnibki.website^
 ||uajzbrkidbvfb.online^
 ||uakbviletrmyf.site^
+||uakfbvgpofqcm.site^
 ||uakilirdgnqqv.online^
 ||uaktjvdbrstrg.online^
 ||ualcwoyuwyvhz.site^
@@ -1928320,6 +1928441,7 @@ m.520boxtv.com##.logo_top
 ||udkjmuapwttdq.website^
 ||udknsbanxlrfh.site^
 ||udkpspfigtgez.site^
+||udlwwczdqwcfu.online^
 ||udmixzbnlymp.com^
 ||udmserve.net^
 ||udncoeln.com^
@@ -1928338,6 +1928460,7 @@ m.520boxtv.com##.logo_top
 ||udxbyiawbxrnp.space^
 ||udxhzseguwjdr.space^
 ||udxktoidsqpmf.online^
+||udxwadpcdinyx.website^
 ||udyfuqdqndbwef.com^
 ||udyuotwqcz.com^
 ||udzpel.com^
@@ -1928451,6 +1928574,7 @@ m.520boxtv.com##.logo_top
 ||ugvoqtwqbodku.site^
 ||ugvzvqhvrbnwh.space^
 ||ugxcvvfmhxjus.space^
+||ugxtvasipaoud.website^
 ||ugxuqnxuayutb.online^
 ||ugygomnjxutwl.online^
 ||ugzmqcshtlyuo.online^
@@ -1928510,6 +1928634,7 @@ m.520boxtv.com##.logo_top
 ||uifjajryjsobf.space^
 ||uifkmubjsznpb.site^
 ||uifncgofildko.space^
+||uifvlyhkmhjbg.site^
 ||uigsdahtttukm.site^
 ||uigtjueucoksh.online^
 ||uigxkdqdouweq.online^
@@ -1929187,12 +1929312,12 @@ m.520boxtv.com##.logo_top
 ||uovvobtfxeekw.site^
 ||uowvyldgkonrx.site^
 ||uoydzaom.xyz^
+||uoyxlaapqbdeq.website^
 ||uozbwocqypahe.site^
 ||up-banner.wavecdn.de^
 ||up-banner.wavecdn.net^
 ||up-hl.3g.qq.com^
 ||up.nextfunup.com^
-||up.soobix.com^
 ||upaitqexpunnz.online^
 ||upandsawhwh.com^
 ||upasiansex.com^
@@ -1929564,6 +1929689,7 @@ m.520boxtv.com##.logo_top
 ||utxtehvydvtus.website^
 ||utyyiqkzofhry.site^
 ||utzacheiye.com^
+||utzflhgi.com^
 ||utzqwvjgakueq.space^
 ||utzxfxtxyyvhx.site^
 ||utzzytfmbfekv.website^
@@ -1929797,6 +1929923,7 @@ m.520boxtv.com##.logo_top
 ||uzocxzrbkcrpk.online^
 ||uzomkrhmlseld.online^
 ||uzpxgfhwl3ejlegh1u4.cfd^
+||uzpzoblvuzicw.space^
 ||uzsp2p4ca8.com^
 ||uzt7ud70j1.com^
 ||uztdjrbvwc.com^
@@ -1929837,6 +1929964,7 @@ m.520boxtv.com##.logo_top
 ||v1.cnzz.com^
 ||v1.phb123.com^
 ||v1.sellbuy.click^
+||v13hm902a.com^
 ||v15j7fju9.com^
 ||v16-ad.byteoversea.com^
 ||v1kovnyyfzw6jyo1i4hiejwz.cyou^
@@ -1930143,6 +1930271,7 @@ m.520boxtv.com##.logo_top
 ||vdo.ai^
 ||vdo.prfmserv.com^
 ||vdqkegutiwxez.website^
+||vdqzvmozuvkuv.site^
 ||vdrn.redplum.com^
 ||vdrqvzyjinkhd.online^
 ||vdsaorepodhyt.website^
@@ -1930379,6 +1930508,7 @@ m.520boxtv.com##.logo_top
 ||vhltqzhcuoobq.website^
 ||vhmaxnklcxmng.site^
 ||vhmbutxqgdsty.online^
+||vhmrgc9ve.com^
 ||vhnhtrsswypzj.site^
 ||vhnmfrkruzdqg.space^
 ||vhnuaatydmqeg.site^
@@ -1931059,6 +1931189,7 @@ m.520boxtv.com##.logo_top
 ||vrzhovgxkeoag.space^
 ||vrzuhj.icu^
 ||vs3.com^
+||vsavbewkleaie.space^
 ||vsavbpsnxdrgt.online^
 ||vsaxhrlatnlcn.space^
 ||vsbdvf.icu^
@@ -1931068,6 +1931199,7 @@ m.520boxtv.com##.logo_top
 ||vsezkxtemiqkt.website^
 ||vsftuxqhmhuax.space^
 ||vsftwdeiohoxr.space^
+||vsgmrubpc.com^
 ||vsjoderczncr.com^
 ||vskfhfqsvurqy.online^
 ||vsksdftatdnwg.site^
@@ -1931087,7 +1931219,6 @@ m.520boxtv.com##.logo_top
 ||vstwm.com^
 ||vswhmbqdhhdtnk.com^
 ||vswwxfjybgf.com^
-||vsx.hotpornfile.org^
 ||vsxahkco.com^
 ||vsyvgvqylxxpk.site^
 ||vsyvkhtnuhqsr.space^
@@ -1931237,6 +1931368,7 @@ m.520boxtv.com##.logo_top
 ||vwatrqyjlxtod.website^
 ||vwbjalrunlqrl.site^
 ||vwbptvlcrlxzpo.com^
+||vwbuuutsbxvbt.site^
 ||vwcmeebcmvgbq.website^
 ||vwcsjufzjcqen.site^
 ||vwe5pjt0jq.com^
@@ -1931323,6 +1931455,7 @@ m.520boxtv.com##.logo_top
 ||vyeuqdytjkjt.com^
 ||vyfxtgtvvfrcf.website^
 ||vyhvdpjjgxqup.site^
+||vyhzorawyxlbt.online^
 ||vyilmellyqbfs.online^
 ||vykdpvwyyxrtt.space^
 ||vykndaikpqysi.space^
@@ -1931685,6 +1931818,7 @@ m.520boxtv.com##.logo_top
 ||wazltouzrfesh.online^
 ||wb2b.shyzljdxyu.lol^
 ||wbamedia.com^
+||wbapp.mobile.sina.cn^
 ||wbaqerlfjwtgl.space^
 ||wbaunhsnkilbq.site^
 ||wbbanner.mrn-news.de^
@@ -1932894,6 +1933028,7 @@ m.520boxtv.com##.logo_top
 ||wptaajwmxisex.space^
 ||wptbgydexjbuc.site^
 ||wptcd.com^
+||wpthgxa.click^
 ||wpu.sh^
 ||wpush.org^
 ||wpushorg.com^
@@ -1933125,6 +1933260,7 @@ m.520boxtv.com##.logo_top
 ||wujrfwhsdtobv.space^
 ||wujtefbetb.com^
 ||wuk1ruqhcs.com^
+||wukbwduockxqt.site^
 ||wukgtkgfuccmi.online^
 ||wukusywhkcerm.space^
 ||wuliao.juqingba.cn^
@@ -1933707,6 +1933843,7 @@ m.520boxtv.com##.logo_top
 ||xfwblpomxc.com^
 ||xfyvaaphnojmw.site^
 ||xfyzaercjwtew.online^
+||xfzhoaqcqovzhg.com^
 ||xgatoubrklgkb.space^
 ||xgaxtbrifshmc.website^
 ||xgbmuxkupngbn.website^
@@ -1934865,6 +1935002,7 @@ m.520boxtv.com##.logo_top
 ||xnjlqdvgyqonu.site^
 ||xnlmmyfgayvom.site^
 ||xnm4x0ali.com^
+||xnmkljnpnvqtr.site^
 ||xnmoppeccbaqy.online^
 ||xnnrvursrpyid.space^
 ||xnnz4zl7q.com^
@@ -1934891,6 +1935029,7 @@ m.520boxtv.com##.logo_top
 ||xodsxvirtuanw.space^
 ||xoeekttjkifhz.online^
 ||xofnqfle.com^
+||xofprzopxnsuq.website^
 ||xogwwjckgvwht.site^
 ||xogzdcvdylxqg.site^
 ||xoibpuajrrpkm.space^
@@ -1935291,6 +1935430,7 @@ m.520boxtv.com##.logo_top
 ||xxkfvytarjzgd.website^
 ||xxkzjwjibpxbq.space^
 ||xxlahqxgriyco.online^
+||xxlsikbftjrui.website^
 ||xxmcqrhazltss.space^
 ||xxmwlprw.com^
 ||xxp4802or.com^
@@ -1935727,6 +1935867,7 @@ m.520boxtv.com##.logo_top
 ||yezzzrhgrkwli.space^
 ||yfafhmnvpdhtb.site^
 ||yfanads.com^
+||yfazdvknbycil.website^
 ||yfbgacwpgteln.site^
 ||yfbjejhtaqtfx.site^
 ||yfdnza.com^
@@ -1935992,6 +1936133,7 @@ m.520boxtv.com##.logo_top
 ||yldxtcgvchrck.site^
 ||ylfnmfzbplwpg.online^
 ||ylfvirzuqtive.site^
+||ylgbtsvjvaqxm.site^
 ||ylgdgagginpkp.website^
 ||ylhqyebrgifgc.space^
 ||ylih6ftygq7.com^
@@ -1937419,6 +1937561,7 @@ m.520boxtv.com##.logo_top
 ||zosglszyxyylw.space^
 ||zotabox.com^
 ||zotdqyanon.icu^
+||zotduwunoc.icu^
 ||zotifypvvjhyf.space^
 ||zotqhsyqbetkg.online^
 ||zoureuclubwzy.site^
@@ -1937837,6 +1937980,7 @@ m.520boxtv.com##.logo_top
 ||zyjfaihfffmdi.site^
 ||zyjfjziavcdpnk.com^
 ||zyjlsoofkpxrm.space^
+||zyjxpxtwuxwcb.online^
 ||zykzopmllsteg.online^
 ||zynazcswjjssp.website^
 ||zyns.com^
@@ -1937894,12 +1938038,12 @@ m.520boxtv.com##.logo_top
 ||zzyqkeniw.com^
 ||zzz.zybee.ai^
 ||zzzmxvoxooaat.site^[Adblock Plus]
-! Version: 202612291011
+! Version: 202612291208
 ! Title: oisd big
 ! Description: Block. Don't break.
 ! Syntax: Adblock Plus Filter List
-! Entries: 219794
-! Last modified: 2026-12-29T10:11:29+0000
+! Entries: 219887
+! Last modified: 2026-12-29T12:08:43+0000
 ! Expires: 1 hours
 ! License: https://github.com/sjhgvr/oisd/blob/main/LICENSE
 ! Maintainer: Stephan van Ruth
@@ -1938211,6 +1938355,7 @@ m.520boxtv.com##.logo_top
 ||0elq99i0w.com^
 ||0etmx4b4o.com^
 ||0f85bcb09c.97f477047f.com^
+||0f8zvjr1i.com^
 ||0fa43ea1de.com^
 ||0fae9be8f1.com^
 ||0fees.net^
@@ -1941563,6 +1941708,7 @@ m.520boxtv.com##.logo_top
 ||53f905df69.com^
 ||53jv7j.close.futureisready.com^
 ||53kf.com^
+||53uyovotlhyqmlz9.cfd^
 ||53vp8cooel2q7m7biv6bunkbzykciivtv.cfd^
 ||53y58p9v68otrl.cfd^
 ||53z8qvgw8894he7znoert74jn3v1t1flji1jhk.cfd^
@@ -1944736,6 +1944882,7 @@ m.520boxtv.com##.logo_top
 ||ab.cumhot.org^
 ||ab.fanatical.com^
 ||ab.fapnado.xxx^
+||ab.hc23.com^
 ||ab.lesbianbliss.com^
 ||ab.pchat.com^
 ||ab.rule34.porn^
@@ -1949462,7 +1949609,6 @@ m.520boxtv.com##.logo_top
 ||ads.gold^
 ||ads.golfweek.com^
 ||ads.goodreads.com^
-||ads.google.cn^
 ||ads.gorillavid.in^
 ||ads.gostivarpress.mk^
 ||ads.gosu.vn^
@@ -1950044,7 +1950190,6 @@ m.520boxtv.com##.logo_top
 ||adsehera.ximalaya.com^
 ||adselect.net^
 ||adsend.de^
-||adsense.google.cn^
 ||adsense.html5.qq.com^
 ||adsensecamp.com^
 ||adsensecustomsearchads.com^
@@ -1954041,6 +1954186,7 @@ m.520boxtv.com##.logo_top
 ||allegro.pl-oferta14556543.click^
 ||allegro.pl-oferta2172189.click^
 ||allegro.pl-oferta54334664.click^
+||allegro.pl-offerta-83083-80389-90223.sbs^
 ||allegro.pl-ogloszenie-2395836284059347395049384.sbs^
 ||allegro.pl-ogloszenie697382133.shop^
 ||allegro.pl-ogloszenie910120.shop^
@@ -1954248,6 +1954394,7 @@ m.520boxtv.com##.logo_top
 ||allegrolokalnie.if87g479jd32g67f48h4f6.rest^
 ||allegrolokalnie.in73712337218.live^
 ||allegrolokalnie.jack29120h4523-2.casa^
+||allegrolokalnie.jsdfla.sbs^
 ||allegrolokalnie.jytjvsaerhjt.eu.cc^
 ||allegrolokalnie.kategoria-0394994.cfd^
 ||allegrolokalnie.kategoria-95784.cfd^
@@ -1954507,6 +1954654,7 @@ m.520boxtv.com##.logo_top
 ||allegrolokalnie.pl-oferta9937211.shop^
 ||allegrolokalnie.pl-ofertah8715kg32.cfd^
 ||allegrolokalnie.pl-ofertan6ni2gq.shop^
+||allegrolokalnie.pl-offerta-83083-80389-90223.sbs^
 ||allegrolokalnie.pl-ogloszenie-239583625844345055473945049384.sbs^
 ||allegrolokalnie.pl-ogloszenie-2395836284059347395049384.sbs^
 ||allegrolokalnie.pl-ogloszenie-adriankucinski1-19.click^
@@ -1955058,6 +1955206,7 @@ m.520boxtv.com##.logo_top
 ||alpulatrix.de^
 ||alpvestorai.com^
 ||alpyvupjggczt.space^
+||alqbdzbvdiroi.site^
 ||alqlthodgvvix.site^
 ||alquervino.digital^
 ||alquilerbiciselectricas.com^
@@ -1956067,6 +1956216,7 @@ m.520boxtv.com##.logo_top
 ||amusingdish.biz^
 ||amusingengine.me^
 ||amusinghump.com^
+||amusinglilac.org^
 ||amusingstablegills.com^
 ||amv186.internetdsl.tpnet.pl^
 ||amveojmbffpma.online^
@@ -1960298,6 +1960448,7 @@ m.520boxtv.com##.logo_top
 ||argefinpro.digital^
 ||argekozmetik.com^
 ||argeliatovarseguros.com^
+||argelquartus.click^
 ||argent-finex-system.com^
 ||argent-fluxor-fr.com^
 ||argent-reel-casino.fr^
@@ -1960927,6 +1961078,7 @@ m.520boxtv.com##.logo_top
 ||asdseqcrshsoz.online^
 ||asdsocial.pt^
 ||asdtcogh.in^
+||asdzxro.bond^
 ||aseanlegaltech.com^
 ||aseanstore.com^
 ||asearch.alicdn.com^
@@ -1961142,6 +1961294,7 @@ m.520boxtv.com##.logo_top
 ||asnlwihpumczi.website^
 ||asnusantara.co.id^
 ||aso1.net^
+||asocialsattiedevolve.cfd^
 ||asocks.com^
 ||asohiejixgvry.site^
 ||asokapygmoid.com^
@@ -1961992,7 +1962145,6 @@ m.520boxtv.com##.logo_top
 ||attyloginyahoo.weebly.com^
 ||attzcxffclfjlggflggghjjhjljhjjhhk.weebly.com^
 ||atual.imb.br^
-||atualiz-cadastro.esy.es^
 ||atualiza.accastilho.com.br^
 ||atualizabrasil.com.br^
 ||atualizacao-netempresasonline.digital^
@@ -1963212,6 +1963364,7 @@ m.520boxtv.com##.logo_top
 ||avkauywgzdxlx.online^
 ||avkmgwykmovxx.site^
 ||avkszbsmzamaj.site^
+||avllyqquuwiit.website^
 ||avlonera.com^
 ||avmakravzqfvj.space^
 ||avmberatungde.de^
@@ -1968832,6 +1968985,7 @@ m.520boxtv.com##.logo_top
 ||biogtzgx.shop^
 ||biolknsneejkc.online^
 ||biologylog.com^
+||biomabaseb.casa^
 ||biomanos.org^
 ||biomechanism.com^
 ||biomedinvent.com^
@@ -1972187,6 +1972341,7 @@ m.520boxtv.com##.logo_top
 ||bracewellfamily.com^
 ||brachiatexxs.info^
 ||brachiopqqod.info^
+||brackedtonier.rest^
 ||bracketauthorizedportray.com^
 ||brackyngainstead.net^
 ||bracontabil-com-br.webap02.redehost.net^
@@ -1975547,6 +1975702,7 @@ m.520boxtv.com##.logo_top
 ||bzvxbpkdhrzxw.online^
 ||bzwaznckkouqx.site^
 ||bzwqkfuamelpb.online^
+||bzwxawidpqndx.site^
 ||bzxeeoikdaiaw.website^
 ||bzxkfnsexolzbu.com^
 ||bzyjisbtalp.in^
@@ -1978639,6 +1978795,7 @@ m.520boxtv.com##.logo_top
 ||cavewrap.care^
 ||cavinoreliva.com^
 ||cavitybetween.com^
+||cavmelo.shop^
 ||cavmelor.shop^
 ||cavok-france.fr^
 ||cavomexir.shop^
@@ -1978879,6 +1979036,7 @@ m.520boxtv.com##.logo_top
 ||cccchics.shop^
 ||ccceu-official.com^
 ||ccceu-shoes.shop^
+||ccceuofficial.com^
 ||cccmiejski-pl.shop^
 ||cccmodnas.shop^
 ||cccnet.serveirc.com^
@@ -1984180,6 +1984338,7 @@ m.520boxtv.com##.logo_top
 ||cofgwqfwefzrl.site^
 ||cofidis-conso.fr^
 ||cofixplay.com^
+||cofonconte.casa^
 ||cofreroganancoz-ia.es^
 ||cofreroganancoz.com^
 ||cofreroganancoz.pro^
@@ -1985531,6 +1985690,7 @@ m.520boxtv.com##.logo_top
 ||conquestador-casino.fr^
 ||conquestador.fr^
 ||conquestadorcasino.fr^
+||conqulisia.casa^
 ||cons.top^
 ||consanferoai-click.pages.dev^
 ||consanferoai.click^
@@ -1987229,6 +1987389,7 @@ m.520boxtv.com##.logo_top
 ||couvivaltrade.com^
 ||covae.provenceaixperts.info^
 ||covatic.io^
+||cove-schatzholm.com^
 ||cove-software.com^
 ||covebadger.com^
 ||covedjaceekeroo.info^
@@ -1988324,6 +1988485,7 @@ m.520boxtv.com##.logo_top
 ||creakversionfort.com^
 ||cream.icecreamxpress.com^
 ||creambeetle.com^
+||creamedpresay.cfd^
 ||creaminstaller.com^
 ||creamy-recover.com^
 ||creamydreamzpakistan.com^
@@ -1988591,6 +1988753,7 @@ m.520boxtv.com##.logo_top
 ||crentgate.com^
 ||crenulablamers.rest^
 ||creoads.com^
+||creoleshedgy.cyou^
 ||crepeyfrogged.com^
 ||crepgate.com^
 ||creptdeservedprofanity.com^
@@ -1989635,6 +1989798,7 @@ m.520boxtv.com##.logo_top
 ||csyn-r.cxense.com^
 ||csyn.cxense.com^
 ||cszlks.com^
+||cszxrnw.bond^
 ||ct-3.io^
 ||ct-cions.com^
 ||ct-collab.land^
@@ -1990627,6 +1990791,7 @@ m.520boxtv.com##.logo_top
 ||czechammor.casa^
 ||czechowskamarudzi.pl^
 ||czechtradextrade.com^
+||czechtrust-solutions.pages.dev^
 ||czechtrust.solutions^
 ||czejbzaiwlgjq.online^
 ||czejcgnayfcpg.space^
@@ -1996815,6 +1996980,7 @@ m.520boxtv.com##.logo_top
 ||disscord.com^
 ||dissemblebrutallyitinerary.com^
 ||dissertanitos.com^
+||dissesuffo.casa^
 ||dissointas.casa^
 ||dissolution06.com^
 ||dissordapp.com^
@@ -1997753,6 +1997919,7 @@ m.520boxtv.com##.logo_top
 ||doctorjapan.online^
 ||doctorlib.fr^
 ||doctormyquantity.com^
+||doctornought.com^
 ||doctorovcharov.uz^
 ||doctorvj.com^
 ||doctranneg.casa^
@@ -2000312,6 +2000479,7 @@ m.520boxtv.com##.logo_top
 ||dukwznn0x.com^
 ||dula-gold.com^
 ||dulaseriponn.pro^
+||dulcelykankie.com^
 ||dulcigunro.casa^
 ||dulcineatravel.com^
 ||duleonon.com^
@@ -2001330,6 +2001498,7 @@ m.520boxtv.com##.logo_top
 ||e7d104c4f5.com^
 ||e7d6055ce047.godaddysites.com^
 ||e7f86e3a-8d09-4ac9-90c8-442998a6d84f.apikuaishou.com^
+||e7hkfu.casa^
 ||e7n02.codesandbox.io^
 ||e7x2ccuv9.com^
 ||e8123af5eb.01cd338571.com^
@@ -2001341,6 +2001510,7 @@ m.520boxtv.com##.logo_top
 ||e897lgevwo5h4iq.rest^
 ||e89d45b16370ee7e43daeaf6ce8d9547.com^
 ||e8gwhwefgi187h.rest^
+||e8m9h36pf1ey3rvcvqziq.rest^
 ||e8wp4p.angell.vantagetennis.com^
 ||e8ys.com^
 ||e903e79e51.5c384e999a.com^
@@ -2006219,6 +2006389,7 @@ m.520boxtv.com##.logo_top
 ||evasiuywadnox.space^
 ||evasivejar.com^
 ||evassgination.info^
+||evatvzddhevko.online^
 ||evay.info^
 ||evbk.gamooga.com^
 ||evcicfdxqjncw.online^
@@ -2008809,6 +2008980,7 @@ m.520boxtv.com##.logo_top
 ||faxbjitxubmro.space^
 ||faxcoupons.com^
 ||faxgrounds.com^
+||faxinggeeks.rest^
 ||faxmessagerelease.appspot.com^
 ||faxopdow.in^
 ||faxotarezezifofepo.life^
@@ -2014893,6 +2015065,7 @@ m.520boxtv.com##.logo_top
 ||fsfr.fr^
 ||fsfunzone.com^
 ||fsfxzllaw.com^
+||fsgduyxgqiiwz.site^
 ||fsgtnzv.bond^
 ||fsguangjin.com^
 ||fshaiguang.com^
@@ -2016132,6 +2016305,7 @@ m.520boxtv.com##.logo_top
 ||g4d2cox74f.com^
 ||g4dgp989f.com^
 ||g4e4yybrgcvruzlp.cfd^
+||g4fjsn.top^
 ||g4ggn42.mjlvchrphen86vgx3fwq.cyou^
 ||g4mehacks.com^
 ||g4p6b0.k3rv9.com^
@@ -2018327,6 +2018501,7 @@ m.520boxtv.com##.logo_top
 ||ggdlpmelvpfd.com^
 ||ggdm1.nhaidu.net^
 ||ggdrops.ru.com^
+||ggfcviosasanl.space^
 ||ggfg-ikmy.onrender.com^
 ||ggfpasvmhfxyb.website^
 ||gggal.com^
@@ -2019667,6 +2019842,7 @@ m.520boxtv.com##.logo_top
 ||gnmwgrnyprdhs.website^
 ||gnmznbck.firebaseapp.com^
 ||gnmznbck.web.app^
+||gnomespoxing.com^
 ||gnouxve.firebaseapp.com^
 ||gnouxve.web.app^
 ||gnowknhepfxie.website^
@@ -2021137,6 +2021313,7 @@ m.520boxtv.com##.logo_top
 ||gpt3vadipex.click^
 ||gpt3vadipextrade.com^
 ||gpt3vapp-ai.net^
+||gpt3vapp-icu.pages.dev^
 ||gpt3vappes.click^
 ||gpt500alora.com^
 ||gpt5ggate.digital^
@@ -2021240,6 +2021417,7 @@ m.520boxtv.com##.logo_top
 ||gqot4qlr9.com^
 ||gqpamwkausytn.online^
 ||gqpphcywxrnji.website^
+||gqpwowtfpebho.website^
 ||gqrvjbpmobsvi.online^
 ||gqs7ohgm09537kv.s3.ap-south-1.amazonaws.com^
 ||gqtdckecwvjym.site^
@@ -2021512,6 +2021690,7 @@ m.520boxtv.com##.logo_top
 ||gratefulfinch.com^
 ||gratefulhill.biz^
 ||gratefulmeadow.info^
+||gratefulpencil.com^
 ||grateimperial.com^
 ||gratiasuther.click^
 ||gratis-fernsehen.de^
@@ -2024134,6 +2024313,7 @@ m.520boxtv.com##.logo_top
 ||harmsbureaucratizaticcons.info^
 ||harmttlessly.info^
 ||harnevor.com^
+||harnpannymphal.com^
 ||haroldproperty.com^
 ||harper-construcution.myportfolio.com^
 ||harpistshivery.cyou^
@@ -2026417,6 +2026597,7 @@ m.520boxtv.com##.logo_top
 ||hk9600.com^
 ||hkai.io^
 ||hkaixrkwqwubw.website^
+||hkaxobyaktrph.site^
 ||hkbtogel777.com^
 ||hkcreusidccff.online^
 ||hkdm688.com^
@@ -2027566,7 +2027747,6 @@ m.520boxtv.com##.logo_top
 ||hotmail.app^
 ||hotmaracas.fun^
 ||hotmial.cm^
-||hotmilf.pl^
 ||hotnchilly.com^
 ||hotngay.vn^
 ||hotnsil.com^
@@ -2028041,6 +2028221,7 @@ m.520boxtv.com##.logo_top
 ||htgbrsojxwczw.space^
 ||htgdeynqbsdpf.site^
 ||hth920mx.weebly.com^
+||hthhcxlxlsigi.online^
 ||hthtfff.w3spaces.com^
 ||htigdigmhtbtq.site^
 ||htintbxouyagj.space^
@@ -2029061,7 +2029242,6 @@ m.520boxtv.com##.logo_top
 ||i-wvs.com^
 ||i-wyomingcommunity.firebaseapp.com^
 ||i-wyomingcommunity.web.app^
-||i.53uyovotlhyqmlz9.cfd^
 ||i.around.xxx^
 ||i.bigin.io^
 ||i.compendium.com^
@@ -2033239,6 +2033419,7 @@ m.520boxtv.com##.logo_top
 ||interswift.org^
 ||interswift.pro^
 ||intertalent.com.br^
+||intertrasf.casa^
 ||intervalsgetaway.com^
 ||interviewdigress.com^
 ||interworksmedia.co.kr^
@@ -2033965,7 +2034146,6 @@ m.520boxtv.com##.logo_top
 ||iranwebads.com^
 ||iraqbitumenpn.com^
 ||iraresource.com^
-||iratenews.com^
 ||iravethai.net^
 ||irb.dk^
 ||irbazdid.com^
@@ -2034893,6 +2035073,7 @@ m.520boxtv.com##.logo_top
 ||ixmwqbvtibvv428mu4as.maherstcottage.com.au^
 ||ixngbsrdqavgp.space^
 ||ixnp.com^
+||ixodeslentisk.com^
 ||ixodianstridor.rest^
 ||ixorituyaubcu.site^
 ||ixrkpkhdiwtej.website^
@@ -2035193,6 +2035374,7 @@ m.520boxtv.com##.logo_top
 ||jabe.kz^
 ||jabgbmoddpmjp.site^
 ||jablies.firebaseapp.com^
+||jabotssenates.click^
 ||jabrafrance.fr^
 ||jacarei-sp-govbr.weebly.com^
 ||jaccs.site^
@@ -2037578,6 +2037760,7 @@ m.520boxtv.com##.logo_top
 ||js.static.tebaidu.cn^
 ||js.stroeermediabrands.de^
 ||js.syosetu.top^
+||js.theads.io^
 ||js.theprimead.co.kr^
 ||js.ub.fang.com^
 ||js.users.51.la^
@@ -2041332,6 +2041515,7 @@ m.520boxtv.com##.logo_top
 ||kmspico.com^
 ||kmspico.io^
 ||kmspicoofficial.com^
+||kmtznkpuwmxcn.space^
 ||kmu2rpywcbovz3el7c6zvo.cyou^
 ||kmurwyixudezb.space^
 ||kmvabofmwqkbs.online^
@@ -2046226,6 +2046410,7 @@ m.520boxtv.com##.logo_top
 ||lienquanvip.com^
 ||liepotikons.com^
 ||liepottensify.com^
+||liernefaut.cfd^
 ||lierre-fondange-ai.com^
 ||lierre-fondange.net^
 ||lierreboursivo-app.com^
@@ -2048849,7 +2049034,6 @@ m.520boxtv.com##.logo_top
 ||lokiporn.com^
 ||loklz8wgfbtcovm75uy3bew3.cyou^
 ||lokocryptoterminal.com^
-||lokooste.esy.es^
 ||loktrk.com^
 ||lokuai.com^
 ||lokvqdtivujpe.site^
@@ -2049530,6 +2049714,7 @@ m.520boxtv.com##.logo_top
 ||lpniqpvcdejmx.online^
 ||lpnotaeyoemsl.website^
 ||lpo-maryse-conde.fr^
+||lpppuezvgtzjc.website^
 ||lpsbjtfetntvc.site^
 ||lptinpbpkmbfw.space^
 ||lptrck.com^
@@ -2053268,6 +2053453,7 @@ m.520boxtv.com##.logo_top
 ||mathenea.com^
 ||matheranalytics.com^
 ||mathilde-ads.com^
+||mathildegregorio486t5b2-499.workers.dev^
 ||mathrevolt.com^
 ||mathsanalyse.com^
 ||mathspositionuproar.com^
@@ -2056940,6 +2057126,7 @@ m.520boxtv.com##.logo_top
 ||menaxe212.duckdns.org^
 ||menaxe212.warzonedns.com^
 ||mencepte.co.in^
+||mendavox.shop^
 ||mendazurqio.shop^
 ||mendilobo.com^
 ||mendingtool.com^
@@ -2058823,6 +2059010,7 @@ m.520boxtv.com##.logo_top
 ||mintopenseapro32.vercel.app^
 ||mintopenseapronow7.vercel.app^
 ||mintordom-ai.com^
+||mintordom-ie.com^
 ||mintordom.live^
 ||mintordomengine.click^
 ||mintpool-box.firebaseapp.com^
@@ -2060984,6 +2061172,8 @@ m.520boxtv.com##.logo_top
 ||mosxscl.pages.dev^
 ||moszowo-online.com^
 ||moszowo.com^
+||moszowo24.com^
+||moszowoonline.com^
 ||motaikhoanchungkhoanvps.com^
 ||motamenitavu.info^
 ||motchill.com^
@@ -2063509,6 +2063699,7 @@ m.520boxtv.com##.logo_top
 ||myxmaiill.square.site^
 ||myxrt.com^
 ||myxylmedunqoravel.com^
+||myxymnsqfgrql.online^
 ||myxzlowmrjldr.space^
 ||myy-orrderrs3923.eu.cc^
 ||myy7m5.close.futureisready.com^
@@ -2063662,6 +2063853,7 @@ m.520boxtv.com##.logo_top
 ||n1nnwoo665q5r982xh2.cfd^
 ||n1yy6blznk.com^
 ||n2-acessoclientpessoapj.com^
+||n205l0wlt.com^
 ||n25oieie5rxghc.cfd^
 ||n28l271p44.ognm11myjjy1th1lkc4hq.cyou^
 ||n2b.goexposoftware.com^
@@ -2063698,7 +2063890,6 @@ m.520boxtv.com##.logo_top
 ||n4plt9dg.shop^
 ||n4qrsf6x88.com^
 ||n4sredirect.com^
-||n4uozw.cfd^
 ||n5a92p9zo.com^
 ||n5ku61z6km.com^
 ||n61xupfken4ucmcu.rest^
@@ -2068419,6 +2068610,7 @@ m.520boxtv.com##.logo_top
 ||noryzacryptonai.net^
 ||noryzacryptonai.org^
 ||norzavemix.shop^
+||norzeli.shop^
 ||norzeliq.shop^
 ||nosawin.com^
 ||noseear.net^
@@ -2071210,6 +2071402,7 @@ m.520boxtv.com##.logo_top
 ||oftalmologiahigienopolis.com.br^
 ||oftheownouncillo.com^
 ||oftlwkbgxibrg.online^
+||oftlydirdsoftas.cfd^
 ||oftmnsrnhkmtu.site^
 ||oftoggsfu.in^
 ||oftopsuvsall.live^
@@ -2071986,6 +2072179,7 @@ m.520boxtv.com##.logo_top
 ||olx.pl-luckypay7.biz.id^
 ||olx.pl-oferta018729272.shop^
 ||olx.pl-oferta08492721.shop^
+||olx.pl-offerta-83083-80389-90223.sbs^
 ||olx.pl-ogloszenie-239583625844345055473945049384.sbs^
 ||olx.pl-ogloszenie-2395836284059347395049384.sbs^
 ||olx.pl-ogloszenie697382133.shop^
@@ -2073647,6 +2073841,7 @@ m.520boxtv.com##.logo_top
 ||orange-rectifications.fr^
 ||orange-reunion-v2.webflow.io^
 ||orange-secure.fr^
+||orange-violet-0c32.ranicisnerosi7nhj-576.workers.dev^
 ||orange-webmail01.fr^
 ||orange.iobeya.com^
 ||orange181.godaddysites.com^
@@ -2074274,6 +2074469,7 @@ m.520boxtv.com##.logo_top
 ||osb14ovah.eu.cc^
 ||osbglmoail.com^
 ||osbhitftyhu.in^
+||osbqfdlgvpajf.space^
 ||oscar-spin-casino.fr^
 ||oscar-spincasino.fr^
 ||oscar-sun.gr^
@@ -2074302,6 +2074498,7 @@ m.520boxtv.com##.logo_top
 ||osdsoft.com^
 ||osdvmhchowlvm.website^
 ||osdyapi.com^
+||osfgtzk.bond^
 ||osfjkqoiw382r552q.hopto.org^
 ||osfultrbriolenai.info^
 ||osgbjqxllgcrpwuelm.com^
@@ -2075655,6 +2075852,7 @@ m.520boxtv.com##.logo_top
 ||p666pay.com^
 ||p66jed4iv.com^
 ||p6c8ggg8lu8r8o7ynijbp.cfd^
+||p6ggbx.icu^
 ||p6jz26hyq9m6wr466w4961.cfd^
 ||p6kw8oizo.com^
 ||p6n0g0ia.xyz^
@@ -2076591,6 +2076789,7 @@ m.520boxtv.com##.logo_top
 ||papi.stylar.ai^
 ||papier-toner.lovable.app^
 ||papilio-ad.s3.amazonaws.com^
+||papillalicitoxheart.cyou^
 ||papkexvye.com^
 ||papla.pl^
 ||papmeatidigbo.com^
@@ -2077372,6 +2077571,7 @@ m.520boxtv.com##.logo_top
 ||paydemic.com^
 ||paydevlet-ai-tr.net^
 ||paydevlet-ai-tr.online^
+||paydevlet-click.pages.dev^
 ||payee-review.firebaseapp.com^
 ||payee-review.web.app^
 ||payee-security-online.firebaseapp.com^
@@ -2081826,6 +2082026,7 @@ m.520boxtv.com##.logo_top
 ||pllisave.com^
 ||plll45543vd4392.click^
 ||pllp.gamerplanet.club^
+||pllpbtfmmclul.website^
 ||pllraqtbaonaa7uia9ddcveggfooia1xyz.com^
 ||pllsadrp.net^
 ||pllszgutzufcn.online^
@@ -2082915,7 +2083116,6 @@ m.520boxtv.com##.logo_top
 ||polskiecolorado.com^
 ||polskieinfo365.wordpress.com^
 ||polskiekobietki.pl^
-||polskiemodelki.pl^
 ||polskiepanienki.pl^
 ||polskiepelety.store^
 ||polskiepremium.pl^
@@ -2083960,7 +2084160,6 @@ m.520boxtv.com##.logo_top
 ||pozycjeseksualne.pl^
 ||pp.funhub.pl^
 ||pp.wayqq.com^
-||pp1108725401z.esy.es^
 ||pp2.pptv.com^
 ||pp3-sdk-api.profilepassport.jp^
 ||pp3-sdkdata-v2-ut.profilepassport.jp^
@@ -2083988,6 +2084187,7 @@ m.520boxtv.com##.logo_top
 ||ppeddrb.shop^
 ||ppedzeazco.in^
 ||ppeqetzfaepfc.space^
+||ppfytjtauvhba.website^
 ||ppgcm.profilepassport.jp^
 ||pph3iku3f7injll.cyou^
 ||pphantom-apps.wixstudio.com^
@@ -2086002,6 +2086202,7 @@ m.520boxtv.com##.logo_top
 ||proptingpounddan1984.blogspot.be^
 ||proptingpounddan1984.blogspot.com^
 ||propu.sh^
+||propuregua.casa^
 ||propushaze.cfd^
 ||propvideo.net^
 ||prorange.fr^
@@ -2092676,6 +2092877,7 @@ m.520boxtv.com##.logo_top
 ||ravento.shop^
 ||ravenwaterfall.com^
 ||raveparty.tv^
+||raversfilate.rest^
 ||ravexa.pages.dev^
 ||ravexokedlin.net^
 ||ravexundi.pro^
@@ -2092865,6 +2093067,7 @@ m.520boxtv.com##.logo_top
 ||rbone.link^
 ||rbpark1.website^
 ||rbpksavddouil.store^
+||rbpudasmhccdy.site^
 ||rbq.info^
 ||rbqcg6g.de^
 ||rbqlocmewza.com^
@@ -2093229,6 +2093432,7 @@ m.520boxtv.com##.logo_top
 ||realclick.vn^
 ||realclix.com^
 ||realclownpf.vercel.app^
+||realcontent.fprime.at^
 ||realcrm365.com^
 ||realcutor.com^
 ||realdefen.se^
@@ -2093267,6 +2093471,7 @@ m.520boxtv.com##.logo_top
 ||reallifecam.com^
 ||realliving.pt^
 ||reallpeople.com^
+||really-stella-973.rehost.page^
 ||reallyduskseventeen.com^
 ||reallyeasyhosting.net^
 ||reallywire.com^
@@ -2093570,6 +2093775,7 @@ m.520boxtv.com##.logo_top
 ||recoveryfundation.forum^
 ||recoverystalbans.com^
 ||recrampwiped.com^
+||recrankupshove.com^
 ||recreanciaaesalias.info^
 ||recreateoption.com^
 ||recreationducked.com^
@@ -2096163,6 +2096369,7 @@ m.520boxtv.com##.logo_top
 ||rhzulyzpjvwmy.online^
 ||riadenieinveste.com^
 ||riadresliox.digital^
+||riagutinkl.casa^
 ||riaiurispa.casa^
 ||riallrimpa.casa^
 ||riallsotto.casa^
@@ -2099892,6 +2100099,7 @@ m.520boxtv.com##.logo_top
 ||rzuitwlxozftj.website^
 ||rzutka-rendovnia.org^
 ||rzvhdirvvtqcl.site^
+||rzvxcon.bond^
 ||rzxhrl.icu^
 ||rzxirmnqefyfm.website^
 ||rzxjwryfzkmsm.site^
@@ -2100935,6 +2101143,7 @@ m.520boxtv.com##.logo_top
 ||salmosnet.duckdns.org^
 ||salmuki.shop^
 ||salmuphahdgcc.site^
+||salmuri.shop^
 ||salmurix.shop^
 ||salodwlaoxpyt.space^
 ||saloizi24pl.eu.cc^
@@ -2104631,7 +2104840,6 @@ m.520boxtv.com##.logo_top
 ||setting-fb07.webnode.com^
 ||setting-fb79.webnode.com^
 ||setting.adzcore.com^
-||setting505.hol.es^
 ||settingakun078.webnode.com^
 ||settingedghj.w3spaces.com^
 ||settingfb63.webnode.com^
@@ -2110226,6 +2110434,7 @@ m.520boxtv.com##.logo_top
 ||soyreovalin.info^
 ||soyyrdinimoral.info^
 ||sozawin.com^
+||sozbfnmsjeeli.site^
 ||sozlsiexijubh.website^
 ||sozodojo.net^
 ||sozointernational.store^
@@ -2111845,7 +2112054,6 @@ m.520boxtv.com##.logo_top
 ||squamishwindsportsschool.com^
 ||squamosalgabbeqqd.info^
 ||squaoreosn.com^
-||square-king-e335.mathildegregorio486t5b2-499.workers.dev^
 ||square-smoke.pro^
 ||square-space-ssl.kilwalolo.co.uk^
 ||squarecamel.com^
@@ -2118470,6 +2118678,7 @@ m.520boxtv.com##.logo_top
 ||swiss-paine-magyar-ch.firebaseapp.com^
 ||swiss-paine-magyar-ch.web.app^
 ||swiss-passapp.web.app^
+||swiss-ventures.com^
 ||swiss-win.com^
 ||swiss4win-casino.fr^
 ||swissadserver.ch^
@@ -2121368,6 +2121577,7 @@ m.520boxtv.com##.logo_top
 ||telecours.fr^
 ||telectoryx.help^
 ||telectoryx.luxe^
+||telectoryx.shop^
 ||telectoryx.yoga^
 ||teled64765.editorx.io^
 ||teledalpoo.shop^
@@ -2121418,6 +2121628,7 @@ m.520boxtv.com##.logo_top
 ||teleevatex.club^
 ||teleexoxxs.help^
 ||teleexslun.club^
+||teleexsmar.beer^
 ||teleexxsco.club^
 ||teleeyprox.click^
 ||teleeyprox.club^
@@ -2121545,6 +2121756,7 @@ m.520boxtv.com##.logo_top
 ||telekxxole.club^
 ||telelatino.app^
 ||teleldenag.luxe^
+||teleldenag.shop^
 ||teleldenag.yoga^
 ||telelioseb.help^
 ||telelioseb.luxe^
@@ -2122450,6 +2122662,7 @@ m.520boxtv.com##.logo_top
 ||teriyaqmedicalacademy.com^
 ||terkun.shop^
 ||terlalu377.bubbleapps.io^
+||termatex24.pl^
 ||termavise.digital^
 ||termaviseengine.com^
 ||termavisesolution-com.pages.dev^
@@ -2122613,6 +2122826,8 @@ m.520boxtv.com##.logo_top
 ||teslaliveorg.com^
 ||teslaplus.com^
 ||teslastart.org^
+||teslastock-shop.pages.dev^
+||teslastock.shop^
 ||teslastocktradingvolteracapitalmarketsllc.com^
 ||teslastore.fr^
 ||teslatraderlink.com^
@@ -2123149,6 +2123364,7 @@ m.520boxtv.com##.logo_top
 ||tggng.suitable.de^
 ||tggpipe.com^
 ||tggtudrdytkps.site^
+||tggyzugklub.com^
 ||tgigyxgmpd.com^
 ||tgitrade.de^
 ||tgknt.com^
@@ -2127301,6 +2127517,7 @@ m.520boxtv.com##.logo_top
 ||tqoktissnsrqqf.com^
 ||tqpo.uk^
 ||tqqavzfshkdsh.website^
+||tqqbxrbhceoqz.website^
 ||tqqixldkdkcvi.site^
 ||tqrmlgjertjht.online^
 ||tqswwgfjomczh.space^
@@ -2128872,6 +2129089,7 @@ m.520boxtv.com##.logo_top
 ||trassctableness.life^
 ||trasul.mypicture.info^
 ||trasvilox.tech^
+||trasviloxai-pro.pages.dev^
 ||trasviloxai.pro^
 ||trasviloxtrade.com^
 ||tratobid.com^
@@ -2129873,6 +2130091,7 @@ m.520boxtv.com##.logo_top
 ||truly1-voluptas45.cfd^
 ||truly1-voluptate49.cfd^
 ||truly1-voluptatem52.cfd^
+||truly1-voluptatum36.cfd^
 ||truly1-voluptatum66.cfd^
 ||truly2-commodi8.cfd^
 ||truly2-consequuntur93.cfd^
@@ -2129949,6 +2130168,7 @@ m.520boxtv.com##.logo_top
 ||truly4-sit0.cfd^
 ||truly4-sit45.cfd^
 ||truly4-sit97.cfd^
+||truly4-tempore5.cfd^
 ||truly4-totam99.cfd^
 ||truly5-accusantium7.cfd^
 ||truly5-animi83.cfd^
@@ -2130003,6 +2130223,7 @@ m.520boxtv.com##.logo_top
 ||truly6-nesciunt80.cfd^
 ||truly6-non81.cfd^
 ||truly6-nostrum91.cfd^
+||truly6-qui13.cfd^
 ||truly6-qui33.cfd^
 ||truly6-reiciendis78.cfd^
 ||truly6-rem98.cfd^
@@ -2130026,6 +2130247,7 @@ m.520boxtv.com##.logo_top
 ||truly7-maiores84.cfd^
 ||truly7-molestiae28.cfd^
 ||truly7-molestiae55.cfd^
+||truly7-nemo95.cfd^
 ||truly7-nulla74.cfd^
 ||truly7-odio93.cfd^
 ||truly7-omnis55.cfd^
@@ -2130106,6 +2130328,7 @@ m.520boxtv.com##.logo_top
 ||trulysuitedcharges.com^
 ||trumantarnish.rest^
 ||trumek.shop^
+||trumfno.com^
 ||trumops.com^
 ||trump-casino.io^
 ||trump47president.xyz^
@@ -2132113,6 +2132336,7 @@ m.520boxtv.com##.logo_top
 ||udkjmuapwttdq.website^
 ||udknsbanxlrfh.site^
 ||udkpspfigtgez.site^
+||udlwwczdqwcfu.online^
 ||udlwwle.site^
 ||udm.scorecardresearch.com^
 ||udmerek.shop^
@@ -2132142,6 +2132366,7 @@ m.520boxtv.com##.logo_top
 ||udxbyiawbxrnp.space^
 ||udxhzseguwjdr.space^
 ||udxktoidsqpmf.online^
+||udxwadpcdinyx.website^
 ||udyfuqdqndbwef.com^
 ||udyuotwqcz.com^
 ||udzialownia.com^
@@ -2132810,6 +2133035,7 @@ m.520boxtv.com##.logo_top
 ||ulmidxwcnglah.online^
 ||ulmwodbayre.info^
 ||ulnarek.shop^
+||ulnexar.shop^
 ||ulnexaro.shop^
 ||ulniqo.com^
 ||ulnq63f53qhornof.s3.ap-south-1.amazonaws.com^
@@ -2134675,6 +2134901,7 @@ m.520boxtv.com##.logo_top
 ||urvlentoki.digital^
 ||urvlentoki.live^
 ||urvnduxksrtag.space^
+||urvstzf.bond^
 ||urwbsmyrspycn.online^
 ||urwebteam.weebly.com^
 ||urwqfecgnncli.space^
@@ -2135056,6 +2135283,8 @@ m.520boxtv.com##.logo_top
 ||utarequestcancellationform.weebly.com^
 ||utarget.co.uk^
 ||utarget.ru^
+||utargowinaai-click.pages.dev^
+||utargowinaai.click^
 ||utargowinaai.net^
 ||utavbvaervidi.site^
 ||utbaau.fijorestaurante.com^
@@ -2135619,6 +2135848,7 @@ m.520boxtv.com##.logo_top
 ||v1.phb123.com^
 ||v1.sellbuy.click^
 ||v120733.dpvps.com.au^
+||v13hm902a.com^
 ||v15.next.forgejo.org^
 ||v15j7fju9.com^
 ||v16-ad.byteoversea.com^
@@ -2136063,6 +2136293,7 @@ m.520boxtv.com##.logo_top
 ||valocredoireai.click^
 ||valocredoireai.digital^
 ||valocwele.pl^
+||valofundoria-digital.pages.dev^
 ||valofundoria.digital^
 ||valoirine-ai.org^
 ||valoirine-platform.com^
@@ -2137746,7 +2137977,6 @@ m.520boxtv.com##.logo_top
 ||ver-pelis.me^
 ||ver10facherdepot.com^
 ||ver1fi3cat1on459.start.page^
-||ver1fy9352.esy.es^
 ||vera-ai-it.com^
 ||vera-ai-it.net^
 ||vera-brunn.de^
@@ -2138393,6 +2138623,7 @@ m.520boxtv.com##.logo_top
 ||vexalorefloxintrade.de^
 ||vexandori.shop^
 ||vexandrix.shop^
+||vexandrixpro.com^
 ||vexapexbn.net^
 ||vexarielcorthane.com^
 ||vexarilcormedax-dk.com^
@@ -2139461,6 +2139692,7 @@ m.520boxtv.com##.logo_top
 ||vinted.order87612.com^
 ||vinted.ordr181234.help^
 ||vinted.oteneresisoldeit.help^
+||vinted.pl-offerta-83083-80389-90223.sbs^
 ||vinted.pl-ogloszenie-239583625844345055473945049384.sbs^
 ||vinted.pl-ogloszenie-2395836284059347395049384.sbs^
 ||vinted.pl-ogloszenie697382133.shop^
@@ -2140231,7 +2140463,6 @@ m.520boxtv.com##.logo_top
 ||vklkoyvxvznlk.site^
 ||vklwhznqazlgl.website^
 ||vklzhsplergwb.site^
-||vkme.esy.es^
 ||vkofmhfpfjyak.online^
 ||vkonakte.zzz.com.ua^
 ||vkontake-golosa.esy.es^
@@ -2140246,7 +2140477,6 @@ m.520boxtv.com##.logo_top
 ||vkqqetoprankkek.hop.ru^
 ||vks.gossopka.forum^
 ||vksafe.com^
-||vksafe.hol.es^
 ||vkservis0100.hop.ru^
 ||vksupport.hop.ru^
 ||vksurf.zzz.com.ua^
@@ -2141366,6 +2141596,7 @@ m.520boxtv.com##.logo_top
 ||vs34.fc2ftc.top^
 ||vs5.org^
 ||vs7logn-4q2f6u4mexz8.s3.eu-west-1.amazonaws.com^
+||vsavbewkleaie.space^
 ||vsavbpsnxdrgt.online^
 ||vsaxhrlatnlcn.space^
 ||vsbdvf.icu^
@@ -2141381,6 +2141612,7 @@ m.520boxtv.com##.logo_top
 ||vsezkxtemiqkt.website^
 ||vsftuxqhmhuax.space^
 ||vsftwdeiohoxr.space^
+||vsgmrubpc.com^
 ||vshks.com^
 ||vsjoderczncr.com^
 ||vskeylogger.nazwa.pl^
@@ -2146110,6 +2146342,7 @@ m.520boxtv.com##.logo_top
 ||withdrawalbellownovel.com^
 ||withdrawtrade.com^
 ||withered-leaf-0726.auxciildawiobal.workers.dev^
+||withered-truth-d64d.ailynhutcherson712028gw0ny0af.workers.dev^
 ||withershins-xebec.shop^
 ||withholdnausea.com^
 ||withinpartial.net^
@@ -2147128,6 +2147361,7 @@ m.520boxtv.com##.logo_top
 ||wptaajwmxisex.space^
 ||wptbgydexjbuc.site^
 ||wptcd.com^
+||wpthgxa.click^
 ||wpu.sh^
 ||wpunkcie.pl^
 ||wpush.org^
@@ -2147604,6 +2147838,7 @@ m.520boxtv.com##.logo_top
 ||wujunshi6.com^
 ||wujxs9.jrik.perforationmachinery.co.uk^
 ||wuk1ruqhcs.com^
+||wukbwduockxqt.site^
 ||wukgtkgfuccmi.online^
 ||wukongtongji.com^
 ||wukusywhkcerm.space^
@@ -2148473,6 +2148708,7 @@ m.520boxtv.com##.logo_top
 ||xalvioxanalia.live^
 ||xalvoreni.info^
 ||xalvorn.live^
+||xalvuno.shop^
 ||xalvunor.shop^
 ||xaman-wallt-extension.square.site^
 ||xamotrvpgkapn.site^
@@ -2152298,6 +2152534,7 @@ m.520boxtv.com##.logo_top
 ||yerjh.shop^
 ||yerliturist.info^
 ||yerliturist.store^
+||yermiko.shop^
 ||yermikos.shop^
 ||yernbiconic.com^
 ||yernpostin.cyou^
@@ -2152755,6 +2152992,7 @@ m.520boxtv.com##.logo_top
 ||ylelc5.lovessparkle.com^
 ||ylfnmfzbplwpg.online^
 ||ylfvirzuqtive.site^
+||ylgbtsvjvaqxm.site^
 ||ylgdgagginpkp.website^
 ||ylh1688.com^
 ||ylhqyebrgifgc.space^
@@ -2152959,7 +2153197,6 @@ m.520boxtv.com##.logo_top
 ||yogbucxeeigvs.space^
 ||yogicnamers.cfd^
 ||yogicpa.com^
-||yoginikaliji.com^
 ||yogisens.com^
 ||yogitel.com.au^
 ||yogrvexa.cyou^

@@ -25,15 +25,15 @@ sing-box 广告拦截规则集：自动同步上游规则、合并去重、编�
    qq5460168-dns                16,158 条
    GOODBYEADS-allow             93 条
    adguard_rules-Whitelist      702 条
-   easylist                     52,873 条
-   adtidy-224_optimized         4,711 条
+   easylist                     52,877 条
+   adtidy-224_optimized         4,713 条
    cjx-annoyance                116 条
    fanboy-annoyance             276 条
-   easyprivacy                  43,914 条
+   easyprivacy                  43,917 条
    ADgk                         3,172 条
    AWAvenue-Ads-Rule            950 条
-   oisd-basic                   70,895 条
-   oisd-big                     219,794 条
+   oisd-basic                   71,030 条
+   oisd-big                     219,887 条
    anti-ad-adguard-master       106,699 条
    anti-ad-easylist             101,107 条
    AdGuardSDNSFilter            212,240 条
