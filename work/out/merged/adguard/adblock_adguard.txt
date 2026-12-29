@@ -504846,10 +504846,10 @@ $object,script,subdocument,third-party,websocket,xmlhttprequest,domain=00ksw.com
 /^(\S+\.)?hg[0-9]{4,5}\.com?$/
 /^(\S+\.)?5551[0-9]{3}\.com?$/
 ||*serror*.wo.com.cn^$dnstype=A|CNAME
-! Checksum: JNhbT7cDqp7ep5f1UHzwwA
-! Version: 202612291042
+! Checksum: 4kfU38Vh4nQ2A3rZ5IfcSg
+! Version: 202612291121
 ! Title: Adblock Warning Removal List
-! Last modified: 29 Dec 2026 10:42 UTC
+! Last modified: 29 Dec 2026 11:21 UTC
 ! Homepage: https://github.com/easylist/antiadblockfilters
 ! Licence: https://easylist.to/pages/licence.html
 ! *** antiadblockfilters:antiadblockfilters/antiadblock_arabic.txt ***
@@ -505706,7 +505706,7 @@ cnbeta.com##div[style^="display:block !important;"]
 ||zdnet.com.cn/js/pv.js
 ||zdw.w8.com.cn/p.ht?
 !----------------------------------The End------------------------------------!
-! Checksum: /fd7HiHtenCBJvHoF3u/SQ
+! Checksum: jPGYhiBtvXaTEKVvJifeKA
 ! Title: EasyList
 ! Expires: 1 hours (update frequency)
 ! Homepage: https://easylist.to/
@@ -506013,18 +506013,25 @@ revimedia.com#@#a[href*=".revimedia.com/"]
 browsershots.org#@#.advert_area
 !---------------------------Third-party advertisers---------------------------!
 ! *** easylist:easylist/easylist_adservers.txt ***
+||asocialsattiedevolve.cfd^
 ||demand.supply^$script
+||fsgduyxgqiiwz.site^
 ||gnomespoxing.com^
 ||harnpannymphal.com^
 ||hkaxobyaktrph.site^
 ||hthhcxlxlsigi.online^
 ||ixodeslentisk.com^
+||kmtznkpuwmxcn.space^
+||lpppuezvgtzjc.website^
 ||myxymnsqfgrql.online^
 ||oftlydirdsoftas.cfd^
+||pllpbtfmmclul.website^
 ||rbpudasmhccdy.site^
 ||recrankupshove.com^
+||udxwadpcdinyx.website^
 ||vsavbewkleaie.space^
 ||wpthgxa.click^
+||wukbwduockxqt.site^
 ||0i0i0i0.com^$document
 ||1asb.com^$document
 ||2bestoffer.com^$document
@@ -507727,6 +507734,8 @@ browsershots.org#@#.advert_area
 ||ziffdavis.com^$third-party
 ||zwaar.org^$third-party
 ! ||succeedscene.com^$third-party
+||amusinglilac.org^
+||gratefulpencil.com^
 ||content-loader.com^$document,popup
 ||ea6c0ac4.xyz^$document,popup
 ||html-load.cc^$document,popup
@@ -511094,10 +511103,10 @@ boyfriendtv.com,ashemaletube.com,pornoxo.com##body {background-image:none;}
 ! xhamster
 ! *** easylist:easylist_adult/adult_allowlist_popup.txt ***
 [Adblock Plus 1.1]
-! Version: 202612291052
+! Version: 202612291122
 ! Title: EasyPrivacy
-! Last modified: 29 Dec 2026 10:52 UTC
-! Commit: 72fe58983c5e136e7de1eb16e0f45914282c0f37
+! Last modified: 29 Dec 2026 11:22 UTC
+! Commit: c345b4558c20cd47d332484808b9db79f25c6405
 ! *** easylist:template_header.txt ***
 ! GitHub issues: https://github.com/easylist/easylist/issues
 ! GitHub pull requests: https://github.com/easylist/easylist/pulls
@@ -516486,10 +516495,7 @@ ekitan.com##+js(set, initHomesTracking, noopFunc)
 ! ---------- Ukrainian ----------
 ! ---------- Vietnamese ----------
 ! ---------- Anti-Adblock ----------
-! Version: 202612291045
 ! Title: Fanboy's Annoyance List
-! Last modified: 29 Dec 2026 10:45 UTC
-! Commit: 43b2459f395f6d7d242fab055aa0e08700cb76f4
 ! --------------------------General blocking rules-----------------------------!
 ! *** easylist:fanboy-addon/fanboy_annoyance_general_block.txt ***
 ! fanboy_annoyance_general_block.txt
@@ -833383,8 +833389,10 @@ zongheng.com###zh_ab_rb,#sumcard_flag,#gameFTip
 ||static.zongheng.com/upload/recommend/game/201$image
 */zongheng_chat_loader
 chuangshi.qq.com##.topbanner,.mainbox>div.adv,div.jpBanner.fr,.banner_index,.main_banner,#advert
+suduguu.com##.gg
+suduguu.com##+js(set, nocopy, noopFunc)
 ||www.suduguu.com/config/$script
-||biquge7.top/uni-ggs.js$script
+||biquge7.top^$third-party
 ||static.cloudflareinsights.com/beacon.$script
 |https://$third-party,script,domain=washai.net|suduguu.com
 book.washai.net##+js(set, __novelAdClickRuntime, 1)
