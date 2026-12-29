@@ -683,12 +683,13 @@ def write_output_tree(out_dir: Path, result: dict,
     for name, m in result["merged"].items():
         d = out / "merged" / name
         d.mkdir(parents=True, exist_ok=True)
-        (d / f"{name}.txt").write_text(m["text"], encoding="utf-8")
-        (d / f"{name}.json").write_text(
+        out_name = f"adblock_{name}"
+        (d / f"{out_name}.txt").write_text(m["text"], encoding="utf-8")
+        (d / f"{out_name}.json").write_text(
             json.dumps({"version": 3, "rules": m["rules"]},
-                       separators=(",", ":"), ensure_ascii=False),
+                       indent=2, ensure_ascii=False) + "\n",
             encoding="utf-8")
-        print(f"written: {d / f'{name}.txt'} / {d / f'{name}.json'}", file=sys.stderr)
+        print(f"written: {d / f'{out_name}.txt'} / {d / f'{out_name}.json'}", file=sys.stderr)
 
 
 def _check_name_conflicts(adguard_sources: list[tuple[str, str]],
