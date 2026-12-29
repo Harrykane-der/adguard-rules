@@ -406,6 +406,9 @@ jobs:
       # ==========================================
       # 13. Commit and Push
       # ==========================================
+ # ==========================================
+      # 13. Commit and Push
+      # ==========================================
       - name: Commit and Push
         run: |
           set -euo pipefail
@@ -415,10 +418,21 @@ jobs:
 
           git add work/out/ README.md sources.json scripts/ tests/ .github/
 
-          if git diff --quiet && git diff --staged --quiet; then
+          if git diff --cached --quiet; then
             echo "No changes to commit."
-          else
-            git pull --rebase origin main
-            git commit -m "chore: update ad rules - $(date +'%Y-%m-%d')"
-            git push
+            exit 0
           fi
+
+          git commit -m "chore: update ad rules - $(date +'%Y-%m-%d')"
+
+          for attempt in 1 2 3; do
+            if git pull --rebase origin main && git push; then
+              echo "Pushed changes to origin/main."
+              break
+            fi
+            if [ "$attempt" -eq 3 ]; then
+              echo "::error::Failed to rebase and push after 3 attempts"
+              exit 1
+            fi
+            echo "Rebase/push retry ($attempt)..."
+          done
