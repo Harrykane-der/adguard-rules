@@ -34,7 +34,7 @@ jobs:
       # 2. Run unit tests
       # ==========================================
       - name: Run unit tests
-        run: python3 -m unittest discover -s tests -v
+        run: PYTHONPATH=scripts python3 -m unittest discover -s tests -v
 
       # ==========================================
       # 3. Resolve sing-box latest version
