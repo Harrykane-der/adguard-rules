@@ -6,8 +6,8 @@
 - 排除 __singbox_never_match__ 占位符
 - 端口数字（非字符串）不计入
 
-各源规则数直接复用转换器读取 work/sources 下的原始规则计算，
-顺序由 sources.json 决定；源文件缺失时跳过该源。
+支持直转 .srs 模式（无 adblock_adguard.json 时自动反编译 .srs 统计，
+失败时回退统计去重后的 .txt 有效规则行数）。
 
 用法: python3 scripts/update-readme-stats.py [--readme README.md] [--out work/out]
 """
@@ -15,7 +15,9 @@
 import argparse
 import json
 import re
+import subprocess
 import sys
+import tempfile
 from pathlib import Path, PurePath
 
 _SCRIPTS_DIR = Path(__file__).resolve().parent
@@ -46,6 +48,28 @@ def load_count(path: Path) -> int:
     return count_string_entries(data.get("rules", []))
 
 
+def load_count_from_srs(srs_path: Path) -> int:
+    """通过 sing-box rule-set decompile 统计二进制 .srs 规则条目数。"""
+    with tempfile.TemporaryDirectory() as tmp:
+        json_path = Path(tmp) / "ruleset.json"
+        subprocess.run(
+            ["sing-box", "rule-set", "decompile", "--output", str(json_path), str(srs_path)],
+            check=True,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+        return load_count(json_path)
+
+
+def count_txt_rules(txt_path: Path) -> int:
+    """回退统计去重后的 AdGuard 文本有效规则行数。"""
+    lines = txt_path.read_text(encoding="utf-8-sig", errors="replace").splitlines()
+    return sum(
+        1 for line in lines
+        if (s := line.strip()) and not s.startswith(("!", "#", "["))
+    )
+
+
 def collect_source_entries(sources_dir: Path, config: Path) -> list[tuple[str, int]]:
     """按 sources.json 顺序统计各源转换后的规则数；缺文件则跳过。"""
     if not sources_dir.is_dir() or not config.is_file():
@@ -66,7 +90,7 @@ def collect_source_entries(sources_dir: Path, config: Path) -> list[tuple[str, i
         if not path.is_file():
             continue
         rules = adguard2headless.convert(
-            path.read_text(encoding="utf-8-sig"), source="auto")["rules"]
+            path.read_text(encoding="utf-8-sig", errors="replace"), source="auto")["rules"]
         result.append((name, count_string_entries(rules)))
     return result
 
@@ -74,15 +98,24 @@ def collect_source_entries(sources_dir: Path, config: Path) -> list[tuple[str, i
 def build_stats_block(out: Path,
                       sources: list[tuple[str, int]] | None = None) -> str:
     def merged(name: str) -> int | None:
-        p = out / "merged" / name / f"adblock_{name}.json"
-        if not p.exists():
-            p = out / "merged" / name / f"{name}.json"
-        return load_count(p) if p.exists() else None
+        base = out / "merged" / name
+        for cand in (base / f"adblock_{name}.json", base / f"{name}.json"):
+            if cand.exists():
+                return load_count(cand)
+        srs = base / f"adblock_{name}.srs"
+        if srs.exists():
+            try:
+                return load_count_from_srs(srs)
+            except (OSError, subprocess.SubprocessError, json.JSONDecodeError):
+                txt = base / f"adblock_{name}.txt"
+                return count_txt_rules(txt) if txt.exists() else None
+        return None
 
     a = merged("adguard")
     if a is None:
         raise RuntimeError(
-            f"缺少合并产物 {out / 'merged' / 'adguard' / 'adblock_adguard.json'}"
+            f"缺少合并产物 {out / 'merged' / 'adguard' / 'adblock_adguard.srs'} "
+            f"或 {out / 'merged' / 'adguard' / 'adblock_adguard.json'}"
         )
     lines = ["📈 合并规则集（去重后）:",
              f"   adblock_adguard  {a:,} 条  （全部上游源合并去重）"]
@@ -103,7 +136,6 @@ def update_readme(readme: Path, out: Path,
                   max_drop_pct: float | None = None,
                   sources: list[tuple[str, int]] | None = None) -> str:
     text = readme.read_text(encoding="utf-8")
-    # 统计块：## 📊 项目统计 之后（可含说明段落）到第一个 fenced 块
     pattern = re.compile(r"(## 📊 项目统计\n.*?\n```\n)(.*?)(\n```)", re.S)
     m = pattern.search(text)
     if not m:
@@ -111,7 +143,7 @@ def update_readme(readme: Path, out: Path,
     block = build_stats_block(out, sources)
     if max_drop_pct is not None:
         old, new = parse_merged_count(m.group(2)), parse_merged_count(block)
-        if old and new and new < old * (1 - max_drop_pct / 100):
+        if old and new is not None and new < old * (1 - max_drop_pct / 100):
             drop = (old - new) / old * 100
             raise RuntimeError(
                 f"合并规则数骤降 {drop:.1f}%（{old:,} → {new:,}），"
