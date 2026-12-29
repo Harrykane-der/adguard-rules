@@ -1,4 +1,3 @@
-
 name: Sync and Compile Ad Rules
 
 on:
@@ -96,22 +95,17 @@ jobs:
 
           curl -fSL --retry 3 --retry-all-errors "$url" -o sing-box.tar.gz
 
-          # SHA-256 verification
           expected=""
-
           digest=$(gh api "repos/SagerNet/sing-box/releases/tags/${tag}" \
             --jq ".assets[] | select(.name == \"${asset}\") | .digest // empty" || true)
 
           if [[ -n "$digest" ]]; then
             expected="${digest#sha256:}"
             echo "checksum source: release asset digest"
-
           elif curl -fsSL --retry 2 --retry-all-errors \
             "${url}.sha256sum" -o sing-box.tar.gz.sha256sum 2>/dev/null; then
-
             expected=$(grep -oE '[0-9a-fA-F]{64}' \
               sing-box.tar.gz.sha256sum | head -1 | tr 'A-F' 'a-f')
-
             echo "checksum source: .sha256sum sidecar"
           fi
 
@@ -122,18 +116,14 @@ jobs:
 
           if [[ -z "$expected" ]]; then
             echo "::warning::上游未提供 sha256，跳过校验"
-
           elif [[ "$expected" != "$actual" ]]; then
             echo "::error::sing-box 二进制 checksum 校验失败"
             exit 1
           fi
 
           tar -xzf sing-box.tar.gz
-
           mkdir -p "$HOME/.local/bin"
-
           mv sing-box-*/sing-box "$HOME/.local/bin/"
-
           rm -rf sing-box.tar.gz sing-box-* sing-box.tar.gz.sha256sum
 
       # ==========================================
@@ -144,7 +134,6 @@ jobs:
           set -euo pipefail
 
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
-
           version=$("$HOME/.local/bin/sing-box" version | head -1)
 
           echo "installed: $version"
@@ -188,9 +177,7 @@ jobs:
 
           echo "📥 Found ${#files[@]} AdGuard rule sources"
 
-          # Merge all AdGuard TXT sources
           merged_txt="$output_dir/adblock_adguard.txt"
-
           cat "${files[@]}" > "$merged_txt"
 
           if [ ! -s "$merged_txt" ]; then
@@ -198,13 +185,10 @@ jobs:
             exit 1
           fi
 
-          echo "📦 Merged TXT: $(du -h "$merged_txt" | cut -f1)"
-
-          # Directly convert AdGuard TXT to sing-box SRS
           output_srs="$output_dir/adblock_adguard.srs"
+          rm -f "$output_srs"
 
           echo "⚙️ Converting AdGuard TXT directly to SRS..."
-
           sing-box rule-set convert \
             --type adguard \
             --output "$output_srs" \
@@ -216,10 +200,6 @@ jobs:
           fi
 
           echo "✅ Direct conversion completed"
-          echo "📦 SRS: $(du -h "$output_srs" | cut -f1)"
-
-          echo ""
-          echo "📊 Conversion results:"
           echo "  Input sources: ${#files[@]}"
           echo "  TXT size: $(du -h "$merged_txt" | cut -f1)"
           echo "  SRS size: $(du -h "$output_srs" | cut -f1)"
@@ -235,7 +215,6 @@ jobs:
 
           for ext in srs txt; do
             target="${out_dir}/adblock_adguard.${ext}"
-
             if [ ! -s "$target" ]; then
               echo "::error::缺少或为空的产物: $target"
               exit 1
@@ -261,6 +240,8 @@ jobs:
           python3 scripts/update-readme-stats.py \
             --readme README.md \
             --out work/out \
+            --sources work/sources \
+            --config sources.json \
             --max-drop-pct 20
 
       # ==========================================
@@ -270,25 +251,20 @@ jobs:
         run: |
           set -euo pipefail
 
-          echo "## 📋 Rule-set Summary" >> "$GITHUB_STEP_SUMMARY"
-          echo "" >> "$GITHUB_STEP_SUMMARY"
-
-          echo "| Rule-set | Size |" >> "$GITHUB_STEP_SUMMARY"
-          echo "|------|------|" >> "$GITHUB_STEP_SUMMARY"
-
-          for f in work/out/merged/adguard/adblock_adguard.{srs,txt}; do
-            [ -e "$f" ] || continue
-
-            name=${f#work/out/}
-            size=$(du -h "$f" | cut -f1)
-
-            echo "| \`${name}\` | ${size} |" >> "$GITHUB_STEP_SUMMARY"
-          done
-
-          echo "" >> "$GITHUB_STEP_SUMMARY"
-
-          echo "🕐 Updated: $(TZ=Asia/Shanghai date +'%Y-%m-%d %H:%M UTC+8')" \
-            >> "$GITHUB_STEP_SUMMARY"
+          {
+            echo "## 📋 Rule-set Summary"
+            echo ""
+            echo "| Rule-set | Size |"
+            echo "|------|------|"
+            for f in work/out/merged/adguard/adblock_adguard.{srs,txt}; do
+              [ -e "$f" ] || continue
+              name=${f#work/out/}
+              size=$(du -h "$f" | cut -f1)
+              echo "| \`${name}\` | ${size} |"
+            done
+            echo ""
+            echo "🕐 Updated: $(TZ=Asia/Shanghai date +'%Y-%m-%d %H:%M UTC+8')"
+          } >> "$GITHUB_STEP_SUMMARY"
 
       # ==========================================
       # 12. Push SRS to target repository
@@ -308,30 +284,23 @@ jobs:
           fi
 
           src_srs="${GITHUB_WORKSPACE}/work/out/merged/adguard/adblock_adguard.srs"
-
           if [ ! -s "$src_srs" ]; then
             echo "::error::Missing or empty artifact: $src_srs"
             exit 1
           fi
 
           remote_url="https://x-access-token:${TARGET_TOKEN}@github.com/${TARGET_OWNER}/${TARGET_REPO}.git"
-
           stage_dir="$(mktemp -d)"
-
           trap 'rm -rf "$stage_dir"' EXIT
 
           git config --global --add safe.directory "$stage_dir"
 
-          # Clone target branch or initialize if it doesn't exist
           if git clone --depth 1 --branch "${TARGET_BRANCH}" \
             "$remote_url" "$stage_dir" 2>/dev/null; then
-
             cd "$stage_dir"
-
           else
             git init -b "${TARGET_BRANCH}" "$stage_dir"
             cd "$stage_dir"
-
             git remote add origin "$remote_url"
           fi
 
@@ -339,7 +308,6 @@ jobs:
 
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git config user.name "github-actions[bot]"
-
           git add adblock_adguard.srs
 
           if git diff --cached --quiet; then
@@ -348,7 +316,6 @@ jobs:
           fi
 
           commit_msg="chore(rule_set): update adblock_adguard.srs - $(TZ=Asia/Shanghai date +'%Y-%m-%d %H:%M UTC+8')"
-
           git commit -m "$commit_msg"
 
           for attempt in 1 2 3; do
@@ -363,11 +330,8 @@ jobs:
             fi
 
             echo "Push rejected, rebasing/resetting to latest ${TARGET_BRANCH} (attempt $attempt)..."
-
             git fetch origin "${TARGET_BRANCH}"
-
             git reset --soft "origin/${TARGET_BRANCH}"
-
             git commit --amend -m "$commit_msg" || true
           done
 
@@ -381,17 +345,12 @@ jobs:
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
 
-          # Commit generated artifacts
           git add work/out/ README.md sources.json scripts/ tests/ .github/
 
           if git diff --quiet && git diff --staged --quiet; then
             echo "No changes to commit."
-
           else
             git commit -m "chore: update ad rules - $(date +'%Y-%m-%d')"
-
-            # Avoid non-fast-forward when scheduled and push runs overlap
             git pull --rebase origin main
-
             git push
           fi
