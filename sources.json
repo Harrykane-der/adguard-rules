@@ -26,7 +26,7 @@
   },
   {
     "name": "adguard_rules-Whitelist",
-    "url": "https://github.com/Harrykane-der/adguard_rules/raw/refs/heads/adlist-maker/scripts/origin-files/Whitelist.txt",
+    "url": "https://github.com/Harrykane-der/ruleset-for-singbox-and-mihomo/raw/refs/heads/master/my_rules/Whitelist.txt",
     "type": "adguard"
   },
   {
