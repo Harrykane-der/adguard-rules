@@ -16,7 +16,7 @@ sing-box 广告拦截规则集：自动同步上游规则、合并去重、编�
 
 ```
 📈 合并规则集（去重后）:
-   adblock_adguard  603,802 条  （全部上游源合并去重）
+   adblock_adguard  603,981 条  （全部上游源合并去重）
 
 📦 各规则源（规则数）:
    217heidai-adblockdns         241,897 条
@@ -25,22 +25,22 @@ sing-box 广告拦截规则集：自动同步上游规则、合并去重、编�
    qq5460168-dns                16,158 条
    GOODBYEADS-allow             93 条
    adguard_rules-Whitelist      702 条
-   easylist                     52,998 条
-   adtidy-224_optimized         4,717 条
+   easylist                     53,166 条
+   adtidy-224_optimized         4,792 条
    cjx-annoyance                116 条
    fanboy-annoyance             276 条
-   easyprivacy                  43,923 条
+   easyprivacy                  43,928 条
    ADgk                         3,172 条
    AWAvenue-Ads-Rule            950 条
-   oisd-basic                   71,045 条
-   oisd-big                     220,065 条
+   oisd-basic                   71,176 条
+   oisd-big                     220,180 条
    anti-ad-adguard-master       106,699 条
    anti-ad-easylist             101,107 条
-   AdGuardSDNSFilter            212,394 条
+   AdGuardSDNSFilter            212,560 条
    xinggsf-rule                 260 条
    xinggsf-mv                   28 条
    antiadblockfilters           2,337 条
-   Cats-Team-dns                233,502 条
+   Cats-Team-dns                233,754 条
    zsakvo-zhihu                 0 条
    koolproxy-daily              180 条
    ublock-badware               60 条
@@ -53,11 +53,11 @@ sing-box 广告拦截规则集：自动同步上游规则、合并去重、编�
    qimao-ads                    0 条
    217heidai-adblockfilters     958 条
    hagezi-native-vivo           299 条
-   hagezi-doh                   3,566 条
-   hagezi-doh-ips               2,085 条
-   hagezi-doh-vpn-proxy-bypass  15,375 条
+   hagezi-doh                   3,565 条
+   hagezi-doh-ips               2,080 条
+   hagezi-doh-vpn-proxy-bypass  15,378 条
    1Hosts-Lite                  102,259 条
-   hagezi-pro-plus              282,393 条
+   hagezi-pro-plus              282,427 条
 ```
 
 ## 📥 规则订阅
