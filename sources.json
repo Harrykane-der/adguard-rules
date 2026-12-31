@@ -181,7 +181,7 @@
   },
   {
     "name": "hagezi-doh-vpn-proxy-bypass",
-    "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/doh-vpn-proxy-bypass.txt",
+    "url": "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/doh-vpn-proxy-bypass.txt",
     "type": "adguard"
   },
   {
@@ -192,6 +192,16 @@
   {
     "name": "hagezi-pro-plus",
     "url": "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/pro.plus.txt",
+    "type": "adguard"
+  },
+  {
+    "name": "hagezi-ultimate",
+    "url": "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/ultimate.txt",
+    "type": "adguard"
+  },
+  {
+    "name": "hagezi-popupads",
+    "url": "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/popupads.txt",
     "type": "adguard"
   }
 ]
