@@ -16,31 +16,31 @@ sing-box 广告拦截规则集：自动同步上游规则、合并去重、编�
 
 ```
 📈 合并规则集（去重后）:
-   adblock_adguard  628,070 条  （全部上游源合并去重）
+   adblock_adguard  623,235 条  （全部上游源合并去重）
 
 📦 各规则源（规则数）:
    217heidai-adblockdns         241,897 条
    GOODBYEADS-dns               116,951 条
-   anti-ad-adguard              101,107 条
+   anti-ad-adguard              102,523 条
    qq5460168-dns                16,158 条
    GOODBYEADS-allow             93 条
    adguard_rules-Whitelist      702 条
-   easylist                     53,815 条
-   adtidy-224_optimized         4,808 条
+   easylist                     53,920 条
+   adtidy-224_optimized         4,815 条
    cjx-annoyance                116 条
    fanboy-annoyance             276 条
-   easyprivacy                  43,953 条
+   easyprivacy                  43,955 条
    ADgk                         3,172 条
    AWAvenue-Ads-Rule            961 条
-   oisd-basic                   71,561 条
-   oisd-big                     220,923 条
-   anti-ad-adguard-master       106,699 条
-   anti-ad-easylist             101,107 条
-   AdGuardSDNSFilter            213,271 条
+   oisd-basic                   70,580 条
+   oisd-big                     212,475 条
+   anti-ad-adguard-master       108,116 条
+   anti-ad-easylist             102,523 条
+   AdGuardSDNSFilter            213,404 条
    xinggsf-rule                 260 条
    xinggsf-mv                   28 条
    antiadblockfilters           2,337 条
-   Cats-Team-dns                234,476 条
+   Cats-Team-dns                234,579 条
    zsakvo-zhihu                 0 条
    koolproxy-daily              180 条
    ublock-badware               60 条
@@ -53,13 +53,13 @@ sing-box 广告拦截规则集：自动同步上游规则、合并去重、编�
    qimao-ads                    0 条
    217heidai-adblockfilters     958 条
    hagezi-native-vivo           299 条
-   hagezi-doh                   3,562 条
+   hagezi-doh                   3,563 条
    hagezi-doh-ips               2,084 条
-   hagezi-doh-vpn-proxy-bypass  15,419 条
+   hagezi-doh-vpn-proxy-bypass  15,421 条
    1Hosts-Lite                  102,259 条
-   hagezi-pro-plus              284,576 条
-   hagezi-ultimate              310,367 条
-   hagezi-popupads              74,298 条
+   hagezi-pro-plus              285,412 条
+   hagezi-ultimate              311,253 条
+   hagezi-popupads              74,569 条
 ```
 
 ## 📥 规则订阅
