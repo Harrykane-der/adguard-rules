@@ -49,7 +49,6 @@ sing-box 广告拦截规则集：自动同步上游规则、合并去重、编�
    ublock-resource-abuse        1 条
    ublock-unbreak               0 条
    fqnovel-fxxk_ads             1 条
-   fq2                          0 条
    qimao-ads                    0 条
    217heidai-adblockfilters     958 条
    hagezi-native-vivo           299 条
