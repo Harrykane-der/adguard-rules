@@ -150,11 +150,6 @@
     "type": "adguard"
   },
   {
-    "name": "fq2",
-    "url": "https://raw.githubusercontent.com/changzhaoCZ/fqnovel-adrules/refs/heads/main/fq2.txt",
-    "type": "adguard"
-  },
-  {
     "name": "qimao-ads",
     "url": "https://raw.githubusercontent.com/changzhaoCZ/fqnovel-adrules/refs/heads/main/qimao-ads",
     "type": "adguard"
